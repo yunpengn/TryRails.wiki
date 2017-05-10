@@ -66,9 +66,24 @@ The following kinds of rake bash command are usual:
 rails generate migration AddDetailsToProduct price: decimal name: string
 rails generate migration AddUserRefToProduct user:references
 rails generate migration CreaeJoinTableUserProduct user product
+```
 
 #### Model Generator
 Model generator will create a migration automatically for a class.
 ```
 rails generate model Customer name:string age:int
+```
+
+#### Passing Modifiers
+```
+rails generate migration AddDetailsToProducts 'price:decimal{5,2}' supplier:references{polymorphic}
+```
+is equivalent to
+```
+class AddDetailsToProducts < ActiveRecord::Migration[5.0]
+  def change
+    add_column :products, :price, :decimal, precision: 5, scale: 2
+    add_reference :products, :supplier, polymorphic: true
+  end
+end
 ```
