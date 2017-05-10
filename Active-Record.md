@@ -90,3 +90,15 @@ end
 
 #### Method of migration
 create_table, create_join_table, change_table, change_column (cannot be reversed automatically), change_column_null, change_column_default, remove_column
+
+#### Column modifiers
+limit, precision, scale, polymorphic, null, default, index, comment
+
+#### Foreign keys
+add_foreign_key, remove_foreign_key
+
+#### How to get rid of helper (write SQL query statement by yourself)
+Product.connection.execute("SELECT * FROM Users WHERE id = 10")
+
+### Reversible migration
+Either use change method or write up/down by yourself.
