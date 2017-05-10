@@ -41,14 +41,34 @@ What if I want to update every object?
 User.update_all "length = 3, age = 10"
 
 4. How to delete an object
+```
 @user = User.find_by(name: "David")
 @user.destroy
+```
 
 
 ## Active Record Validation (usually written in models)
+```
 class User < ApplicationRecord
 	validates :name, presence: true, length: {minimum: 3}
 end
+```
 
-The save / update method will return false when the validation fails.
-The alternatives are save! / update! methods. These two alternatives are even stricter, when the validation fails, they throw exception ActiveRecord::InvalidRecord instead of return false.
+- The save / update method will return false when the validation fails.
+- The alternatives are save! / update! methods. These two alternatives are even stricter, when the validation fails, they throw exception ActiveRecord::InvalidRecord instead of return false.
+
+## Active Record Migration
+1. Active Record Migration is indeed database migration (database maintanence work, like creating new tables, updating existing tables).
+2. Each migration brings a new version of the database schema.
+3. _rake_ can both do migration forward and backward (rollback).
+The following kinds of rake bash command are usual:
+```
+rails generate migration AddDetailsToProduct price: decimal name: string
+rails generate migration AddUserRefToProduct user:references
+rails generate migration CreaeJoinTableUserProduct user product
+
+#### Model Generator
+Model generator will create a migration automatically for a class.
+```
+rails generate model Customer name:string age:int
+```
