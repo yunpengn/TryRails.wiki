@@ -87,3 +87,6 @@ class AddDetailsToProducts < ActiveRecord::Migration[5.0]
   end
 end
 ```
+
+#### Method of migration
+create_table, create_join_table, change_table, change_column (cannot be reversed automatically), change_column_null, change_column_default, remove_column
