@@ -7,9 +7,9 @@
 1. controller name - books, model name - book, database table name - book, class name - book
 What if the name has more than 1 word: model class name should be in camel case form, database table name should be seperated by underscores. For example, model / class name - BookClub, database table name - book_clubs (still the same plural/singular form)
 2. Scheme name (or the names of every column in the database tables): 
-1) Foreign key - singularized_table_name_id, like another table is called "item" then the foreign key is named as "item_id";
-2) Primary key - in each table, the first column is always called "id", which is the primary key.
-3. Other keys - always at least include "created_at" timestamp, "updated_at" timestamp, lock_version, type, <associate_name>_type (the type of the object in the table which the current table has foreign keys), <table_name>_count (the number of associated objects of a certain foreign key table).
+- Foreign key - singularized_table_name_id, like another table is called "item" then the foreign key is named as "item_id";
+- Primary key - in each table, the first column is always called "id", which is the primary key.
+- Other keys - always at least include "created_at" timestamp, "updated_at" timestamp, lock_version, type, <associate_name>_type (the type of the object in the table which the current table has foreign keys), <table_name>_count (the number of associated objects of a certain foreign key table).
 For example, in the introduction chapter of official Rails Guide, the articles table has a comments_count column.
 
 ## CRUD (Create, Read, Update, Delete)<br>
