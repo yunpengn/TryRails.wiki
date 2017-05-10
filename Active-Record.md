@@ -50,7 +50,7 @@ User.update_all "length = 3, age = 10"
 ## Active Record Validation (usually written in models)
 ```
 class User < ApplicationRecord
-	validates :name, presence: true, length: {minimum: 3}
+	validates :name, presence: true, length: {minimum: 3}, uniqueness: true
 end
 ```
 
@@ -102,3 +102,17 @@ Product.connection.execute("SELECT * FROM Users WHERE id = 10")
 
 ### Reversible migration
 Either use change method or write up/down by yourself.
+
+### Run a migration
+rails db:mirgrate/rollback
+
+### Set up the database
+```
+rails db:setup/drop/reset (drop + setup)
+rails db:migrate RAILS_ENV=test
+```
+
+## Active Record Validation
+
+
+
