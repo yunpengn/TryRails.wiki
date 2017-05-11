@@ -121,10 +121,51 @@ Active Record validatino are usually written in models.
 ```
 class User < ApplicationRecord
 	validates :name, presence: true, length: {minimum: 3}, uniqueness: true
+        validates :age, presence: true
 end
+
+User.create(name: 'Zhang Ming').valid?   # True
+User.create(name: nil).valid?             # False
 ```
 
 - The save / update method will return false when the validation fails.
 - The alternatives are save! / update! methods. These two alternatives are even stricter, when the validation fails, they throw exception ActiveRecord::InvalidRecord instead of return false.
+- Notice: We say that validations are usually written in models. However, you can write them in controllers as well. However, that usually will make your app difficult to maintain and test.
+- Client-side validations are usually done with JavaScript. The pros is that it can provide immediate feedback (meaning that before the form is submitted). However, they are insecured and can be walked around easily. Therefore, all these validations should be done again after the form is submitted.
+- So, why do we write it in the models? Because, when the form is submitted and the controller action ```create``` is called, a new row has not been added to the database. When the controller action ```create``` tries to call the ```save``` method, the validation in the model is performed. If the validation is successful, the ```save``` method returns true and creates a record in the database.
 
-
+## A Pro Tip on how to learn Rails interactively
+Use Rails console (based on IRB, interactive Ruby shell). However, it should run in the repository where there already exists a can-work Rails app. It will tell you the interaction between Rails Active Record and the database of that existing app. See the example below:
+```
+irb(main):004:0> art = Article.new(Hash["title" => "Title is this one", "content" => "That is content"])
+=> #<Article id: nil, title: "Title is this one", content: "That is content", created_at: nil, updated_at: nil>
+irb(main):005:0> art.new_record?
+=> true
+irb(main):006:0> art.save
+   (21.3ms)  begin transaction
+  SQL (15.6ms)  INSERT INTO "articles" ("title", "content", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["title", "Title is this one"], ["content", "That is content"], ["created_at", 2017-05-11 17:27:51 UTC], ["updated_at", 2017-05-11 17:27:51 UTC]]
+   (21.8ms)  commit transaction
+=> true
+irb(main):007:0> art.new_record?
+=> false
+```
+You can also do more in Rails console (it will save to the actual database, so avoid doing so in a production environment):
+```
+irb(main):008:0> another = Article.find(1)
+  Article Load (0.0ms)  SELECT  "articles".* FROM "articles" WHERE "articles"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]
+=> #<Article id: 1, title: "123324", content: "34wfds", created_at: "2017-05-09 19:33:58", updated_at: "2017-05-10 05:42:07">
+irb(main):009:0> another = Article.count
+   (0.0ms)  SELECT COUNT(*) FROM "articles"
+=> 3
+```
+We try to fail the validation:
+```
+irb(main):010:0> art = Article.new(Hash["title" => "T", "content" => "That is content"])
+=> #<Article id: nil, title: "T", content: "That is content", created_at: nil, updated_at: nil>
+irb(main):011:0> art.new_record?
+=> true
+irb(main):012:0> art.save
+   (0.0ms)  begin transaction
+   (0.0ms)  rollback transaction
+=> false
+```
