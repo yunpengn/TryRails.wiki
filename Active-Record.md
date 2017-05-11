@@ -3,7 +3,7 @@
 2. Active Record is implemented by a technique called ORM (Object Relational Mapping).
 3. The benefit of Active Record is that programmers do not even need to touch the SQL query statement. In simple programming, we believe we can encapsulate the data, behaviours and actions together. However, in application developement, data are not stored in the program segment itself. They are stored in the database, which is PostgreSQL in our case.
 
-## Naming convention in Active Record
+### Naming convention in Active Record
 1. controller name - books, model name - book, database table name - book, class name - book
 What if the name has more than 1 word: model class name should be in camel case form, database table name should be seperated by underscores. For example, model / class name - BookClub, database table name - book_clubs (still the same plural/singular form)
 2. Scheme name (or the names of every column in the database tables): 
