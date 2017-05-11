@@ -49,10 +49,10 @@ Change it to SQL query: SELECT * FROM Users WHERE job = "Software Engineering" O
 
 3. How to update an object
 First, we find it: ```@user = User.find_by(name: "David")```
-Then, a few ways: 1) user.name = "Li Lei"		2) user.update(name: "Li Lei")
+Then, a few ways: 1) ```user.name = "Li Lei"```		2) ```user.update(name: "Li Lei")```
 
 What if I want to update every object?
-User.update_all "length = 3, age = 10"
+```User.update_all "length = 3, age = 10"```
 
 4. How to delete an object
 ```
@@ -63,7 +63,7 @@ User.update_all "length = 3, age = 10"
 ## Active Record Migration
 1. Active Record Migration is indeed database migration (database maintanence work, like creating new tables, updating existing tables).
 2. Each migration brings a new version of the database schema.
-3. _rake_ can both do migration forward and backward (rollback).
+3.`_rake_ can both do migration forward and backward (rollback).
 The following kinds of rake bash command are usual:
 ```
 rails generate migration AddDetailsToProduct price: decimal name: string
