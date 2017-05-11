@@ -46,17 +46,6 @@ User.update_all "length = 3, age = 10"
 @user.destroy
 ```
 
-
-## Active Record Validation (usually written in models)
-```
-class User < ApplicationRecord
-	validates :name, presence: true, length: {minimum: 3}, uniqueness: true
-end
-```
-
-- The save / update method will return false when the validation fails.
-- The alternatives are save! / update! methods. These two alternatives are even stricter, when the validation fails, they throw exception ActiveRecord::InvalidRecord instead of return false.
-
 ## Active Record Migration
 1. Active Record Migration is indeed database migration (database maintanence work, like creating new tables, updating existing tables).
 2. Each migration brings a new version of the database schema.
@@ -113,6 +102,15 @@ rails db:migrate RAILS_ENV=test
 ```
 
 ## Active Record Validation
+Active Record validatino are usually written in models.
 
+```
+class User < ApplicationRecord
+	validates :name, presence: true, length: {minimum: 3}, uniqueness: true
+end
+```
+
+- The save / update method will return false when the validation fails.
+- The alternatives are save! / update! methods. These two alternatives are even stricter, when the validation fails, they throw exception ActiveRecord::InvalidRecord instead of return false.
 
 
