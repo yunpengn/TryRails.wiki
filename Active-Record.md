@@ -169,3 +169,23 @@ irb(main):012:0> art.save
    (0.0ms)  rollback transaction
 => false
 ```
+
+- Another side note: Rails is smart enough to make new and save into one action, ```create```, which is similar to the one you define by yourself in controllers.
+- Not all methods will trigger validations, the following are examples (that do not trigger validations): ```increment!, increment_counter, decrement!, decrement_counter, toggle!, touch, update_all, update_attribute, update_column, update_columns, update_counters```
+- If there are errors, they can be printed by accessing ```<obj_name>.errors.messsages``` or ```<obj_name>.errors.full_messsages```, which is a collection of all strings representing the errors occured. Different from PHP, these errors are not represented by some magic number, they are human-readable.
+```
+irb(main):018:0> art.errors
+=> #<ActiveModel::Errors:0x000000078b31f0 @base=#<Article id: nil, title: "T", content: "That is content", created_at: nil, updated_at: nil>, @messages={:title=>["is too short (minimum is 3 characters)"]}, @details={:title=>[{:error=>:too_short, :count=>3}]}>
+irb(main):019:0> art.errors.messages
+=> {:title=>["is too short (minimum is 3 characters)"]}
+irb(main):020:0> art.errors.full_messages
+=> ["Title is too short (minimum is 3 characters)"]
+irb(main):021:0> art.errors.count
+=> 1
+```
+- You can modify ```save``` to skip validation: ```art.save(validate: false)```
+- Use ```<obj_name>.errors[:<attr_name>] to inspect whether a certain attribute causes errors.
+
+### Validation helpers
+- Validation helpers has ```:on``` and ```:message``` options, which define when the validation should be run and what message should be added to the errors collection if it fails, respectively. ```:on``` takes either ```:create``` or ```:update```. When ```:message``` is not specified, the default message will be printed.
+- Useful helpers: 
