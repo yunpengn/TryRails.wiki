@@ -1,1 +1,1 @@
-TryRails 2017.
+TryRails &copy; 2017. Written by [Niu Yunpeng](https://comp.nus.edu.sg/~e0134079).
