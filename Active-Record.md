@@ -12,29 +12,43 @@ What if the name has more than 1 word: model class name should be in camel case 
 - Other keys - always at least include "created_at" timestamp, "updated_at" timestamp, lock_version, type, <associate_name>_type (the type of the object in the table which the current table has foreign keys), <table_name>_count (the number of associated objects of a certain foreign key table).
 For example, in the introduction chapter of official Rails Guide, the articles table has a comments_count column.
 
-## CRUD (Create, Read, Update, Delete)<br>
+### CRUD (Create, Read, Update, Delete)<br>
 1. How to create an object?
-1st way: user = User.create(name: "Zhang Ming", job: "Teacher")
+1st way:
+```
+user = User.create(name: "Zhang Ming", job: "Teacher")
+```
 
-2nd way: user = User.new; 	user.name = "Zhang Ming";		user.job = "Teacher"
+2nd way:
+```
+user = User.new;
+user.name = "Zhang Ming";
+user.job = "Teacher";
+```
 
 3rd way:
+```
 user = User.new do |i|
 	i.name = "Zhang Ming"
 	i.job = "Teacher"
 end
+```
 
 2. How to read all objects or any one of them?
+```
 @users = User.all
 @first_user = User.first
 @david_user = User.find_by(name: "David")
+```
 
 Practice: Waht does the following statement mean?
+```
 @some_users = User.where(job: "Software Engineer").order(created_at: :desc)
+```
 Change it to SQL query: SELECT * FROM Users WHERE job = "Software Engineering" ORDER BY created_at DESC
 
 3. How to update an object
-First, we find it: @user = User.find_by(name: "David")
+First, we find it: ```@user = User.find_by(name: "David")```
 Then, a few ways: 1) user.name = "Li Lei"		2) user.update(name: "Li Lei")
 
 What if I want to update every object?
