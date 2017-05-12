@@ -188,4 +188,18 @@ irb(main):021:0> art.errors.count
 
 ### Validation helpers
 - Validation helpers has ```:on``` and ```:message``` options, which define when the validation should be run and what message should be added to the errors collection if it fails, respectively. ```:on``` takes either ```:create``` or ```:update```. When ```:message``` is not specified, the default message will be printed.
-- Useful helpers: 
+- Useful helpers: acceptance, validates_associated, confirmation, exclusion, format, inclusion, length, numericality (:greater_than, :greater_than_or_equal_to, :equal_to, :less_than, :less_than_or_equal_to, :other_than, :odd, :even, :allow_nil, :only_integer), presence, inverse_of, absence, uniqueness
+- Use ```validates_with``` to write your validation helper class, like this one:
+```
+class MyValidator < ActiveRecord::Validator
+    def validate(record)
+        if (record.age > 19)
+            record.errors[:base] << "This person is too young."
+        end
+    end
+end
+
+class Person < ApplicationRecord
+    validate_with MyValidator
+end
+```
