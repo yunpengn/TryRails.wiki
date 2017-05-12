@@ -200,6 +200,26 @@ class MyValidator < ActiveRecord::Validator
 end
 
 class Person < ApplicationRecord
-    validate_with MyValidator
+    validates_with MyValidator
+end
+```
+In a word, to use ```validates_with```, you have to make your own class to inherit from ActiveRecord::Validator and has a method validate(record)
+- Use ```validates_each``` to validate the given attributes with a block which has three parameters, record, attr, value.
+
+### Validation options
+- :allow_nil, :allow_blank, :message (can have placeholders inside like %{value}, %{attribute}, %{model}), :on (can tak either or both create / update)
+- For :on, notice that you can also use custom methods other than create / update, but then you have to trigger them manually by using <obj_name>.valid?, invalid? or save
+
+### Strict validation
+- :strict can either be an option for a certain validation helper or become another option alone. Like this one:
+```
+class Person < ApplicationRecord
+    vaidates :name, presence: {strict: true}
+end
+```
+Or, this one:
+```
+class Person < ApplicationRecord
+    validates :age, presence: true, numericality: true, strict: AgeException
 end
 ```
