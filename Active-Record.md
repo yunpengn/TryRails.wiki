@@ -292,5 +292,19 @@ end
 ```
 - Use a custom method directly instead (notice that we use <code>validate</code> instead of <code>validates</code> here.)
 ```
+class Invoice < ApplicationRecord
+    validate :expiry_date_before_today，：discount_too_much
 
+    def expiry_date_before_today
+        if expiry_date.present? && expiry_date < Date.today
+            errors.add(:expiry_date, "Expiry date should not be earlier than today.")
+        end
+    end
+
+    def discount_too_much
+        if discount.present? && discount >= price
+            errors.add(:discount, "The discount value should be smaller than the price.")
+        end
+    end
+end
 ```
