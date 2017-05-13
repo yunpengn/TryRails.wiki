@@ -112,3 +112,31 @@ When your app interacts with external database system, you may want to check whe
 
 ## Active Record Association
 - Active Record association is acutally the inheritance between different classes in the application layer and the foreign key connection in the database layer.
+- There are 6 types of association: ```belongs_to, has_one, has_many, has_one :through, has_many :through, has_and_belongs_to_many```.
+- Notice that associations are implemented using macro-style calls, therefore, you declare them in the models and many helpers will be available.
+
+### A brief understanding of every type of associations
+- <code>belongs_to</code> is a one-to-one relation between two active record objects. If A belongs to B, that means each A belongs to one and only one __unique__ B. Notice that since this relation is one-to-one, the name of the object should be in singular form. In fact, in the database of A, it stores the id of B as a foreign key. For example,
+```
+class Book < ApplicationRecord
+    belongs_to :author
+end
+```
+- <code>has_one</code> is a one-to-one relation as well. However, it has a different meaning from <code>belongs_to</code>. If A has one B, that means A can possess at most one B. Yes, you may notice that Rails is so simple that the meaning of the code is literally the English meaning. So, why is Rails hard to learn? You should not think so now (since you have already been reading this guide to Rails, not other guides). In face, the difference exists in the database schema. If A has one B, then B's database stores the id of A as a foreign key. <code>belongs_to</code> has a converse process.
+- <code>has_many</code> is a one-to-many relation. You will often find this on the other side of a <code>belongs_to</code> association. If A has many B, then in each row of B's database, there is another column of A's id. Since it is one-to-many, the name of the model B should be pluralized.
+- <code>has_many :through</code> is a many-to-many relation. The assocation means that model A and model B can have many connection, however, each connection will set up a unique object of model C. In the database level, See the following example:
+```
+class Doctor < ApplicationRecord
+    has_many :appointments
+    has_many :patients, through: :appointments
+end
+
+class Patient < ApplicationRecord
+    has_many :appointments
+    has_many :doctors, through: appointments
+end
+
+class Appointment < ApplicationRecord
+    belongs_to :doctor
+    belongs_to :patient
+```
