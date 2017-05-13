@@ -108,3 +108,7 @@ end
 
 ### Transcation callback
 When your app interacts with external database system, you may want to check whether the database action is completed, therefore, <code>after_commit</code> and <code>after_rollback</code> may be useful.
+
+
+## Active Record Association
+- Active Record association is acutally the inheritance between different classes in the application layer and the foreign key connection in the database layer.
