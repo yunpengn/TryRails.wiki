@@ -316,3 +316,19 @@ end
 - Use <obj_name>.errors.add to add a new error to a certain object.
 - Use << to append a new message to the array of strings of error messages.
 - Use <obj_name>.errors.clear to empty the error collection of the current object. However, even though you empty the errors collection, you still cannot save the object because <obj_name>.valid? will be run again anyway when you perform <obj_name>.save
+```
+class Person < ApplicationRecord
+    validates :name, presence: true
+end
+
+person = Person.new
+person.valid?                            # false
+person.errors.full_messages[:name]       # ["Name cannot be blank."]
+person.errors.clear                      # Clear all errors
+person.errors.empty?                     # true
+person.save                              # false
+```
+- Use <obj_name>.errors.clear to see how many errors associated with the current object.
+## Visualize when errors happen
+- Rails does not provide helpers for you to display errors. But you may want to render the form again and tell the users which kind of errors have happened.
+- If you use Rails form_for helper, it will generate an extra <code><div></code> around the fields where errors happen. You may want to re-define the .css file to emphasize these fields.
