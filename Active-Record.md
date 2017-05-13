@@ -290,10 +290,10 @@ class Student < ApplicationRecord
     validates :name, :email, :age, info: true
 end
 ```
-- Use a custom method directly instead (notice that we use <code>validate</code> instead of <code>validates</code> here.)
+- Use a custom method directly instead (notice that we use <code>validate</code> instead of <code>validates</code> here)
 ```
 class Invoice < ApplicationRecord
-    validate :expiry_date_before_today，：discount_too_much
+    validate :expiry_date_before_today，：discount_too_much, on: :create
 
     def expiry_date_before_today
         if expiry_date.present? && expiry_date < Date.today
@@ -308,3 +308,11 @@ class Invoice < ApplicationRecord
     end
 end
 ```
+
+### Errors returned by validations
+- Use <obj_name>.errors to get the error class of a certain object, you need to use <obj_name>.valid? to refresh the errors before seeing them.
+- Use <obj_name>.errors[:<attr_name>] to see the errors belonging to a certain attribute only. The <attr_name> may be replaced by base to relate the error the object as a whole.
+- Use <obj_name>.errors.messages to see a hash whose values are all arrays of strings of error messages; alternatively, you can use .full_messages to get more user-friendly (with the capitalized attribute name prepended to each message strings.
+- Use <obj_name>.errors.add to add a new error to a certain object.
+- Use << to append a new message to the array of strings of error messages.
+- Use <obj_name>.errors.clear to empty the error collection of the current object. However, even though you empty the errors collection, you still cannot save the object because <obj_name>.valid? will be run again anyway when you perform <obj_name>.save
