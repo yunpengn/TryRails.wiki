@@ -81,3 +81,30 @@ end
 ```
 
 ### Let it go - run / skip the callbacks
+- The following actions may trigger callbacks:```create, create!, destroy, destroy!, destroy_all, save, save!, save (validate: false), toggle!, update_attribute, update, update!, valid?```.
+- <code>after_find</code> is trigger by these actions: ```all, first, last, find_by, find_by_*, find_by_*!, find_by_sql```.
+- The following actions may skip callbacks: ```decrement, decrement_counter, delete, delete_all, increment, increment_counter, toggle, touch, update_column, update_columns, update_all, update_counters```. However, you generally should not use them because there may exist important business logic in the callback methods.
+- Callbacks are relational, meaning that any association between active record objects will be reflected on their callback. See the following examples:
+```
+class User < ApplicationRecord
+    has_many :articles, dependent: :destroy
+end
+
+class Article < ApplicationRecord
+    belongs_to :user, dependent: :destroy
+    
+    after_destroy do |art|
+        puts "An article has just been destroyed."
+    end
+end
+
+>> user = User.first
+>> user.articles.create!
+>> user.destroy
+=> An article has just been destroyed.
+```
+- You can also use :if, :unless to do conditional callbacks.
+- You can write callback registration and the the callback method body in a class so that it can be reused. It is up to you to declare the callback method to be either instance method or class method. In the same class, you can declare multiply callback methods.
+
+### Transcation callback
+When your app interacts with external database system, you may want to check whether the database action is completed, therefore, <code>after_commit</code> and <code>after_rollback</code> may be useful.
