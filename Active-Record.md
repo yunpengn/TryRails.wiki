@@ -223,3 +223,39 @@ class Person < ApplicationRecord
     validates :age, presence: true, numericality: true, strict: AgeException
 end
 ```
+
+### Conditional Validation
+- Use :if or :unless with a string, symbol, Proc or array.
+- See the following examples
+1. Use a symbol
+```
+class Order < ApplicationRecord
+    validates :card_number, presence: true, if: :paid_with_card?
+
+    def paid_with_card
+        payment_mode == "card"
+    end
+end
+```
+2. Use a Proc
+```
+class Account < ApplicationRecord
+   validates :password, confirmation: true, unless: Proc.new { |a| a.password.blank? }
+end
+```
+3. Use group conditional validation
+```
+class User < ApplicationRecord
+   with_options if: :is_admin? do |usr|
+       usr.validates :username, presence: true
+       usr.validates :passsword, length: { minimum: 10 }
+   end
+end
+```
+4. Use combined conditional validation
+```
+class Computer < ApplicationRecord
+   validates :mouse, presence: true, if: ["market.retail?", :desktop],
+                     unless: Proc.new { |c| c.trackpad.present? }
+end
+```
