@@ -56,3 +56,28 @@ end
 >> User.last
 => You have just used some disk space.
 ```
+- Addtionally, you may want to use ```after_touch```.
+- See the following example:
+```
+class Student < ApplicationRecord
+    belongs_to : school
+    after_touch do |stu|
+        puts "#{stu.name} has just been touched."
+    end
+end
+
+class School < ApplicationRecord
+    has_many :students
+    after_touch do |sch|
+        puts "#{sch.name} has just been touched."
+    end
+end
+
+>> @last_stu = Student.last
+>> @last_stu.touch
+=> NUS has just been touched.
+=> Hailin has just been touched.
+=> true
+```
+
+### Let it go - run / skip the callbacks
