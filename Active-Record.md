@@ -259,3 +259,30 @@ class Computer < ApplicationRecord
                      unless: Proc.new { |c| c.trackpad.present? }
 end
 ```
+
+### More about custom validation
+- If you want to validate only one attribute, use validate_with
+```
+class MatricValidator < ActiveModel::Validator
+    def validate(record)
+        unless record.matric_num.starts_with? 'A'
+            record.errors[:matric_num] << 'Students matriculated after AY2014/2015 should have a matriculation number starting with the letter A.'
+        end
+    end
+end
+
+class Student < ApplicationRecord
+    include ActiveModel::Validator
+    validates_with MatricValidator
+end 
+```
+- If you want to validate each attribute, use a sub-class of EachValidator
+```
+class InfoValidator < ActiveModel:EachValidator
+    def validate_each(record, attr, value)
+        if value.is_nil?
+            record.errors[:attr] << (option[:messages] || "should not be blank.")
+        end
+    end
+end
+```
