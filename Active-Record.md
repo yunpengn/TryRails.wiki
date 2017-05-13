@@ -285,4 +285,12 @@ class InfoValidator < ActiveModel:EachValidator
         end
     end
 end
+
+class Student < ApplicationRecord
+    validates :name, :email, :age, info: true
+end
+```
+- Use a custom method directly instead (notice that we use <code>validate</code> instead of <code>validates</code> here.)
+```
+
 ```
