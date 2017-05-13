@@ -124,7 +124,7 @@ end
 ```
 - <code>has_one</code> is a one-to-one relation as well. However, it has a different meaning from <code>belongs_to</code>. If A has one B, that means A can possess at most one B. Yes, you may notice that Rails is so simple that the meaning of the code is literally the English meaning. So, why is Rails hard to learn? You should not think so now (since you have already been reading this guide to Rails, not other guides). In face, the difference exists in the database schema. If A has one B, then B's database stores the id of A as a foreign key. <code>belongs_to</code> has a converse process.
 - <code>has_many</code> is a one-to-many relation. You will often find this on the other side of a <code>belongs_to</code> association. If A has many B, then in each row of B's database, there is another column of A's id. Since it is one-to-many, the name of the model B should be pluralized.
-- <code>has_many :through</code> is a many-to-many relation. The assocation means that model A and model B can have many connection, however, each connection will set up a unique object of model C. In the database level, See the following example:
+- <code>has_many :through</code> is a many-to-many relation. The assocation means that model A and model B can have many connection, however, each connection will set up a unique object of model C. In the database level, the table of A and B do not store any foreign keys. However, in the table of C, it stores both the id of A and B. You can analogy this as a twice-partition graph. On the left, there is a group of As; on the right, there is a group of Bs. And C are all the lines connecting between the left side and the right side. See the following example:
 ```
 class Doctor < ApplicationRecord
     has_many :appointments
@@ -140,3 +140,61 @@ class Appointment < ApplicationRecord
     belongs_to :doctor
     belongs_to :patient
 ```
+There is another important use of <code>has_many :through</code>, which is to create short-cuts.
+```
+class Article < ApplicationRecord
+    has_many :sections
+    has_many :paragraphs, through: :sections
+end
+
+class Section < ApplicationRecord
+    belongs_to :article
+    has_many :paragraphs
+end
+
+class Paragraph < ApplicationRecord
+    belongs_to :section
+end
+```
+This kind of shortcuts enables you to do things like ```@article.paragraphs``` easily.
+- <code>has_one :through</code> is a one-to-one relation, however, through a mid-client (like those real esate agencies, maybe?) So you may wonder why do we need this agent? That's because 1) it is more like the real world if we do that; 2) we can make shortcut to visit from A to B and also from A to C directly. See the following example:
+```
+class Customer < ApplicationRecord
+    has_one :account
+    has_one :account_history, through: account
+end
+
+class Account < ApplicationRecord
+    belongs_to :customer
+    has_one :account_history
+end
+
+class Account_history < ApplicationRecord
+    belongs_to :account
+end
+```
+- <code>has_and_belongs_to_many</code> creates a many_to_many relation directly. Different from <code>has_many :through</code>, this relation was created directly (without the help of a mid-agent). But anyway, you should know that in the database layer, if model A and model B is connected in this way, then there must exist another table called <A_name>_<B_name>. Otherwise, it cannot be implemented, right! Altough Rails has so many magics, there should be underlyin principles, right!
+- polymorphic association (_CAUTION: advance topic_)<br>
+```
+class Photo < ApplicationRecord
+    belongs_to :imagable, polymorphic: true
+end
+
+class Employee < ApplicationRecord
+    has_many :photos, as: :imagable
+end
+
+class Customer < ApplicationRecord
+    has_many :photos, as: :imagable
+end
+```
+How to use it: you can do 3 kinds of transformation by 1) ```@employee.photos```; 2) ```@customer.photos```; 3) ```@picture.imagable```.<br>
+How does this happen: there are two columns of foreign keys in the table of ```photos```, which is ```imagable_id``` and ```imagable_type``` respectively.
+- More crazily, you can even have <code>self_joins</code>. That means, there may exist some relation between the objects of the same model. See the following example:
+```
+class Employee < ApplicationRecord
+    has_many :sub_ordinates, class_name: 'Employee', foreign_key: 'manager_id'
+    belongs_to :manager, class_name: 'Employee'
+end
+```
+Therefore, this enables you to do things like ```@employee.sub_ordinates``` and ```@employee.manager``` both. In the actual database table, there is only one addtional column, which is ```manager_id```.
