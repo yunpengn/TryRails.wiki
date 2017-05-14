@@ -198,3 +198,25 @@ class Employee < ApplicationRecord
 end
 ```
 Therefore, this enables you to do things like ```@employee.sub_ordinates``` and ```@employee.manager``` both. In the actual database table, there is only one addtional column, which is ```manager_id```.
+
+### Pro Tips
+1. control cache by <code>reload</code>.
+2. avoid using reserved words.
+3. update the schema (<code>belongs_to</code> and <code>has_and_belongs_to_many</code>).
+4. control the scope of association. See the following example:
+```
+module TryRails
+    module Bill
+        class Business < ApplicationRecord
+            has_one :deal, class_name: "TryRails::Account::Deal"
+        end
+    end
+
+    module Account
+        class Deal < ApplicationRecord
+            belongs_to :business, class_name: "TryRails::Bill:Business"
+        and
+    end
+end
+```
+5. Use bi-directional association when appropriate.
