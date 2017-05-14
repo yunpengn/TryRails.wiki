@@ -219,4 +219,4 @@ module TryRails
     end
 end
 ```
-5. Use bi-directional association when appropriate.
+5. Use bi-directional association when appropriate. Although Rails is smart enough to automatically update all associated information spread in different tables as long as one of them changed. However, there will not be automatic update if these options are used: ```:condtions, :through, :class_name, :polymorphic, :foreign_key```. In such cases, you may want to use ```:inverse_of``` to explicitly declare the bi-directional association, however, this does not work with ```:through, :polymorphic, :as``` associations.
