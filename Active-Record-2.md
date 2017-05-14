@@ -317,3 +317,8 @@ Invoice.find_in_batches do |invoices|
 Notice that ```Client.where("orders_count = ?", params[:orders])``` is much more secured than ```Client.where("orders_count = #{params[:orders]}")``` because of argument safety. This looks like prepared statements in PHP.<br>
 Placeholders are also allowed: Change the above code a little bit into ```Client.where("orders_count = :orders AND start_date = :start", {start: today, orders: params[:orders]}).
 - Use hash conditions: use the field name directly like ```Client.where(locked: true)``` and ```Client.where('locked' => true)```. This can even be used on associated models. For example, if we want to associate all the articles written by one person, we may want to do ```Author.joins(:articles).where(articles: { author: :author })```.<br>
+- Use not.
+- Use select and distinct: To get all names without duplicate, use ```Client.select(:name).distinct```.
+- Use limit and offset: return 31st to 35th user in the table, use ```Client.limit(5).offset(30)```.
+- Use group: like ```Order.select("date(created_at) as ordered_date, sum(price) as total_price").group("date(created_at)")```.<br>
+To get the count of each group, use ```Order.group_by(:payment_status).count```.
