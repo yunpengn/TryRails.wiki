@@ -254,3 +254,66 @@ Therefore, all methods and behaviours of vehicles will be available to cars. We 
 
 
 ## Active Record Query Interface
+To begin with, let me tell you that the following examples will be illustrated using these three active record objects:
+```
+class Client < ApplicationRecord
+    has_one :address
+    has_many :orders
+    has_and_belongs_to_many :roles
+end
+
+class Address < ApplicationRecord
+    belongs_to :client
+end
+
+class Order < ApplicationRecord
+    belongs_to :clienet, counter_cache: true
+end
+
+class Role < ApplicationRecord
+    has_and_belongs_to_many :clients
+end
+```
+### To retrieve objects from the database
+- First, take note of the data type: If the finder method returns a collection, then it will be an instance of ```ActiveRecord::Relation```; if it is a single entry, then it will be simply an instance of the target active record object.
+- Among all of these operations, ```Model.find(options)``` is the most primary one. It will convert the supplied options into an SQL query statement, retrieve the query result into corresponding Rails objects, and run ```after_find``` and ```after_instantiate``` callback methods.
+- <code>find(<obj_id_no>)</code> will retrieve the object whose primary key (the id column) is provided. If not found, it will raise an ```ActiveRecord::RecordNotFound``` exception. See the following examples:
+```
+client = Client.find(10)
+two_clients = Client.find(1, 7)
+three_clients = Client.find([1, 5, 9])
+many_clients = Client.find((1..7))
+```
+- <code>take</code> and <code>take!</code>: without any explicit ordering, return a certain number of rows in the database. For example, ```Client.take``` usually returns the first (without any guarantee) row in the ```clients``` table. Also,  ```Client.take (3)``` is equivalent to the SQL query statement ```SELECT * FROM clients LIMIT 3```.<br>
+You may wonder, why there is no guarantee for which row will be returned? Because it depends on the database engine.
+- <code>first</code> and <code>last</code>: returns the first / last row according to the natural ordering of the primary key. If no record is found, it will simply return ```nil``` (no exception will be raised). If supplied with a numerical parameter, it will return the first / last ```n``` rows in the certain table.<br>
+Certainly, if you do not want to order them by the primary key, you can use things like ```client = Client.order(:first_name).first(2)```.<br>
+You are also free to use <code>first!</code> and <code>last!</code>, which will raise an ```ActiveRecord::RecordNotFound``` exception when no record is found.
+- <code>find_by</code> will return the first record which satisfy the given constraints, which is equivalent to ```where(...).take```. You may want to raise an exception if you use <code>find_by!</code>.
+
+### What if there are too many rows - retrieve them in batches
+- When the database is too large, it is impractical to do things like ```Client.all.each```. You should consider <code>find_each</code> and <code>find_in_batches</code> instead. 
+- <code>find_each</code>: retrieve the users by batches and fetch them into the module. See the example:
+```
+User.find_each do |usr|
+    Newsletter.weekly(usr).deliver_now
+end
+```
+Notice that there are options for <code>find_each</code> like ```:batch_size, :start, :finish, :error_on_ignore```. See the following example:
+```
+User.find_each(start: 2000, finish: 10000) do |usr|
+    Newsletter.weekly(usr).deliver_now
+end
+```
+- <code>find_in_batches</code>: do the similar thing as <code>find_each</code>, however, records are yielded to the block as an array of all objects in one batch (instead of individually).
+```
+Invoice.find_in_batches do |invoices|
+    export.add_invoices(invoices)
+```
+
+### Conditional Query
+- Use pure strings (which may lead to SQL injection attack), like ```Client.where("orders_count = 2")```.
+- Replacement (format output): like ```Client.where("orders_count = ? AND locked = ?", params[:orders], true).<br>
+Notice that ```Client.where("orders_count = ?", params[:orders])``` is much more secured than ```Client.where("orders_count = #{params[:orders]}")``` because of argument safety. This looks like prepared statements in PHP.<br>
+Placeholders are also allowed: Change the above code a little bit into ```Client.where("orders_count = :orders AND start_date = :start", {start: today, orders: params[:orders]}).
+- Use hash conditions: use the field name directly like ```Client.where(locked: true)``` and ```Client.where('locked' => true)```. This can even be used on associated models. For example, if we want to associate all the articles written by one person, we may want to do ```Author.joins(:articles).where(articles: { author: :author })```.<br>
