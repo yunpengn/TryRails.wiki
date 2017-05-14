@@ -251,3 +251,6 @@ class Car < Vehicle
 end
 ```
 Therefore, all methods and behaviours of vehicles will be available to cars. We may want to create an object of a ```car``` by using ```Car.create(color: "red", price: 2890)```. This is equivalent to the SQL query statement like ```INSERT INTO Vehicles (type, color, price) VALUES ("car", "red", 2890)```.
+
+
+## Active Record Query Interface
