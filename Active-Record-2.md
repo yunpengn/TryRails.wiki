@@ -220,3 +220,34 @@ module TryRails
 end
 ```
 5. Use bi-directional association when appropriate. Although Rails is smart enough to automatically update all associated information spread in different tables as long as one of them changed. However, there will not be automatic update if these options are used: ```:condtions, :through, :class_name, :polymorphic, :foreign_key```. In such cases, you may want to use ```:inverse_of``` to explicitly declare the bi-directional association, however, this does not work with ```:through, :polymorphic, :as``` associations.
+6. Assoication callback: they are addtional callback methods, which may be triggered in 4 ways: ```before_add, after_add, before_remove, after_remove```. See the following example:
+```
+class Customer < ApplicationRecord
+    has_many :products, before_add: :check_credit_limit
+
+    def check_credit_limit
+        ...
+    end
+```
+7. Association extension: use anonymous modules or named module. See the following example:
+```
+module FindRecentExtension
+    def find_recent
+        where("created_at > ?", 5.days.ago)
+    end
+end
+
+class Author < ApplicationRecord
+    has_many :books, -> { extending FindRecentExtension }
+end
+
+class User < ApplicationRecord
+    has_many :accounts, -> { extending FindRecentExtension }
+end
+```
+8. Single Table Inheritance (STI): store different models in one table by adding a column called ```type: string```. For example, we want to store cars, bicycles, autocycles in a table called ```vehicles```. Then, we will first run ```rails generate model vehicle type:string color:string price:decimal{10.2}```. After that, we just let the 3 models inherit from ```vehicles``` table. For example, use ```rails generate model car --parent=Vehicle``` to generate the cars. Its controller will then look like this:
+```
+class Car < Vehicle
+end
+```
+Therefore, all methods and behaviours of vehicles will be available to cars. We may want to create an object of a ```car``` by using ```Car.create(color: "red", price: 2890)```. This is equivalent to the SQL query statement like ```INSERT INTO Vehicles (type, color, price) VALUES ("car", "red", 2890)```.
