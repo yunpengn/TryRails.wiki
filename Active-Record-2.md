@@ -434,3 +434,9 @@ end
 @books = Book.available
 @books.first.unavailable?
 ```
+
+### Active Record Method Chaining
+- Method chaining enables us to use multiply active record query interfaces in a straightforward way. As long as the previous method returns an ```ActiveRecord::Relation```, like ```all, where``` and ```joins``` objects. However, if the return value is a single object, it has to be at the end of the statement.<br>
+Notice that Rails uses lazy loading, meaning that when an active record method is called, the query to the database will not be executed until the value is indeed needed.
+- It is a common practice that you try to find a record or create one if it does not exist. You can do so by using <code>find_or_create_by</code> and <code>find_or_create_by!</code> methods.<br>
+However, you should know that if we create a new record if it does not exist, the new one may not be saved if it fails the validations.
