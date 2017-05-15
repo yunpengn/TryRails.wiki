@@ -342,3 +342,28 @@ Article.find(15).comments.reorder('name asc')
 - Locking record in active record: because multiply users may access the same record concurrrently, you may need to lock some of the processes. This can be done in two ways:
 1. Optimistic locking: keep a column called lock_verion (int), increment by 1 each time the row is updated. When an update request is received, it will check whether the lock_version is lower than the current version, if so, it will raise an ```ActiveRecord::StableObjectError``` exception.
 2. Pessimistic locking: Use the locking mechanism from the underlying database.
+
+### Eager loading
+- N + 1 query problem: buggy code segments which cause two many query requests to the database servers. For example:
+```
+clients = Client.limit(10)
+
+clients.each do |cli|
+    puts cli.address.postcode
+end
+```
+The problem is that N + 1 queries have been executed: 1 (to find 10 clients) + 10 (to retrieve from the database again to find the postcode of the address, because you need to go to address table to load each of them).<br>
+To solve this problem, we just need the includes method. See the new code:
+```
+clients = Client.includes(:address).limit(10)
+
+clients.each do |cli|
+    puts cli.address.postcode
+end
+```
+This code will just execute 2 queries, rather than 11 queries.<br>
+The equivalent SQL query statement is ```SELECT * FROM clients LIMIT 10; SELECT addresses.* FROM addresses WHERE (addresses.client_id IN (1,2,3,4,5,6,7,8,9,10));```.
+- N + 1 problem with multiply queries: Either use array ```Articles.includes(:category, :comments)``` or use nested hash ```Category.includes(articles: [{comments: :guests}, :tags]).find(1)```.
+- You can use where to specify conditions for eager loading, but you are recommended to use joins instead.
+
+### Scope
