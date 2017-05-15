@@ -367,3 +367,58 @@ The equivalent SQL query statement is ```SELECT * FROM clients LIMIT 10; SELECT 
 - You can use where to specify conditions for eager loading, but you are recommended to use joins instead.
 
 ### Scope
+- Scoping means that you can abstract some commonly-used queries and just call (or reference to) them like additional methods. All these scoping will return an ActiveRecord::Relation object, so we can further query on them.
+- To understand scoping better, see the following example:
+```
+class Article < ApplicationRecord
+    scope :published, -> { where(is_published: true) }
+end
+```
+This is equivalent to
+```
+class Article < ApplicationRecord
+    def self.published
+        where(is_published: true)
+    end
+end
+```
+To choose which one to use is just personal perferrence.
+- Scopings are also chainable, see the example:
+```
+class Article < ApplicationRecord
+    scope :published, -> { where(is_published: true) }
+    scope :published_and_commented, -> { published.where('comment_count > 0') }
+end
+```
+- Just as normal method, scoping also can have parameters:
+```
+class Article < ApplicationRecord
+    scope :published_before, ->(time) { where('published_at < ?', time) }
+end
+```
+- Scoping can also have conditionals, see the example:
+```
+class Article < ApplicationRecord
+    scope :published_before, ->(time) { where('published_at < ?', time) if time.present? }
+end
+```
+However, notice that a scope will always return an ActiveRecord::Relation object even if the conditional evaluates to false (in which case a class method will return nil). This may cause NoMethodError when chaining with class methods.
+- Use default scope if you wish one scope to be applied through all queries on an active record object.
+```
+class Client < ApplicationRecord
+    default_scope { where('removed_at IS NULL') }
+end
+```
+Notice that ```default_scope``` is applied as well when creating/building a record, but not while updating a record.<br>
+Also note that ```default_scope``` is __prepanded__ before all scope and where conditions.
+- Merging of scopes: You can use ```AND``` to merge two where clauses, this can also be done with scopes.
+```
+class Article < ApplicationRecord
+    scope :active, -> { is_active: true }
+    scope :has_comments, -> { 'comment_count > 0' }
+end
+
+# If we want to use both scopes together, just do
+Article.active.has_comments
+```
+- You can use the ```unscoped``` method to remove all scopings. This is especially useful when you want to remove the defauly scope.
