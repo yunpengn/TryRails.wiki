@@ -321,4 +321,21 @@ Placeholders are also allowed: Change the above code a little bit into ```Client
 - Use select and distinct: To get all names without duplicate, use ```Client.select(:name).distinct```.
 - Use limit and offset: return 31st to 35th user in the table, use ```Client.limit(5).offset(30)```.
 - Use group: like ```Order.select("date(created_at) as ordered_date, sum(price) as total_price").group("date(created_at)")```.<br>
-To get the count of each group, use ```Order.group_by(:payment_status).count```.
+To get the count of each group, use ```Order.group(:payment_status).count```.
+- Use having to specify conditions on the group statment, so do things like ```Order.select("date(created_at) as ordered_date, sum(price) as total_price").group("date(created_at)").having("sum(price) > ?", 120)```.
+- You may want to override some existing conditions (like what I do to select "soft-deleted" objects when the gem Pranoid is used), in the following ways:
+1. Remove some constraints by <code>unscope</code>: ```Article.where('id < 10').limit(20).order('id desc').unscope(:order)```. Another example is ```Article.where('id < 10 AND trashed = false').limit(10).unscope(where: :id)```.
+2. Override conditions by by <code>only</code>: ```Article.where('id > 10').limit(20).order('id desc').only(:where, :order)```.
+3. If an active record has default (used-customd) order, you need <code>reorder</code> to overwrite it. For example:
+```
+class Article < ApplicationRecord
+    # Note this means comments are ordered by posted, not articles.
+    has_many :comments, -> {order('posted at DESC')}
+end
+
+Article.find(15).comments.reorder('name asc')
+```
+4. Use <code>reverse-order</code> to reverse the original ordering.
+5. Use <code>rewhere</code> to override the existing where clause.
+- Use <code>none</code> to represent an empty return value, like ```Client.none```.
+- Use <code>readonly</code> to make the returned object(s) read-only. If you try to modify it, it will raise a ActiveRecord::ReadOnlyRecord exception.
