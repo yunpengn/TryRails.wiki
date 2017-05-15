@@ -422,3 +422,15 @@ end
 Article.active.has_comments
 ```
 - You can use the ```unscoped``` method to remove all scopings. This is especially useful when you want to remove the defauly scope.
+- Dynamic finders: ActiveRecord provides some prebuilt shortcuts for you to use. For example, if you have a column called customer_name, then you can use the finder find_by_customer_finder for free. Looks like DOM, isn't it?<br>
+If you use find_by_<column_name>!, then it may raise an ActiveRecord::RecordNotFound error.<br>
+If you want to use multiply columns, just use things like ```find_by_name_and_age(:name, :age)```.
+- You can also use ```enum``` variables, which may help you get some additional scopings for free.
+```
+class Book < ApplicationRecord
+    enum availability: [:available, :unavailable]
+end
+
+@books = Book.available
+@books.first.unavailable?
+```
