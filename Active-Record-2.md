@@ -339,3 +339,6 @@ Article.find(15).comments.reorder('name asc')
 5. Use <code>rewhere</code> to override the existing where clause.
 - Use <code>none</code> to represent an empty return value, like ```Client.none```.
 - Use <code>readonly</code> to make the returned object(s) read-only. If you try to modify it, it will raise a ActiveRecord::ReadOnlyRecord exception.
+- Locking record in active record: because multiply users may access the same record concurrrently, you may need to lock some of the processes. This can be done in two ways:
+1. Optimistic locking: keep a column called lock_verion (int), increment by 1 each time the row is updated. When an update request is received, it will check whether the lock_version is lower than the current version, if so, it will raise an ```ActiveRecord::StableObjectError``` exception.
+2. Pessimistic locking: Use the locking mechanism from the underlying database.
