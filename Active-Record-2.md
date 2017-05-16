@@ -439,4 +439,19 @@ end
 - Method chaining enables us to use multiply active record query interfaces in a straightforward way. As long as the previous method returns an ```ActiveRecord::Relation```, like ```all, where``` and ```joins``` objects. However, if the return value is a single object, it has to be at the end of the statement.<br>
 Notice that Rails uses lazy loading, meaning that when an active record method is called, the query to the database will not be executed until the value is indeed needed.
 - It is a common practice that you try to find a record or create one if it does not exist. You can do so by using <code>find_or_create_by</code> and <code>find_or_create_by!</code> methods.<br>
-However, you should know that if we create a new record if it does not exist, the new one may not be saved if it fails the validations.
+However, you should know that if we create a new record if it does not exist, the new one may not be saved if it fails the validations.<br>
+<code>find_or_initialize_by</code> works in a similar way, but it calls <code>new</code> instead of <code>createcode>, which means the new model instance is stored in the memory but not to the database.
+- You may want to use <code>find_by_sql</code> if you want to use SQL query statement by yourself. Notice that this method will return an array of object even if there is only one row.<br>
+Another similar method is <code>.connection.select_all</code>, which will return an array of hash but will not instantiate them. See the following example:
+```
+Clinets.connection.select_all("SELECT first_name, created_at FROM clients WHERE id = 1")
+
+# => [{"Li Lei", "2017-05-04 12:34:56"}]
+```
+Another method <code>pluck</code> just helps you to select one or a few columns, like <code>Clients.where(is_active: true).pluck(:first_name, :created_at)</code><br>
+Notice that <code>pluck</code> (unlike <code>select</code>) does not create active record objects, it directly builds an Ruby built-in array, which may result in better performance when the records are big.<br>
+However, this may become a sad thing, because no active record objects means you cannot do method chaining anymore. Thus, <code>pluck</code> has to be put at the end of the statement.
+- <code>ids</code> help you quickly pick up the priamry keys of active record objects.
+- <code>exist?</code>, <code>any?</code>, <code>many?</code> returns a boolean value and can be used to check whether a model or relation exists.
+- <code>:count</code> can be used to calculate the number of rows in an active record model or relation. If a column represents a numerical, you can even use <code>average</code>, <code>minimum</code>, <code>maximum</code> and <code>sum</code>.
+- <code>:explain</code> can be used to prettily print an emulation how the query is being executed.
