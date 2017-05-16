@@ -29,5 +29,6 @@ end
 5. To render HTML markup snippet: use the <code>:html</code> option, like ```render html: "<p>This para</p>".html_safe```.
 6. To render JSON: use the <code>:json</code> option, like ```render json: @products```.
 7. To render XML: use the <code>:xml</code> option, like ```render xml: @products```.
-- Options for rendering: 
 8. To render JavaScript: use the <code>:js</code> option, like ```render js: "alert('This is pop-up.');"```.
+
+- Options for rendering: 
