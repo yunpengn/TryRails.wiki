@@ -31,4 +31,4 @@ end
 7. To render XML: use the <code>:xml</code> option, like ```render xml: @products```.
 8. To render JavaScript: use the <code>:js</code> option, like ```render js: "alert('This is pop-up.');"```.
 
-- Options for rendering: 
+- Options for rendering: the <code>:content_type</code> option to specfiy the rendering result type, the <code>:layout</code> option to specify which layout file to use, the <code>:location</code> option to specify the HTTP location header, the <code>:status</code> option to send the HTTP status code (404, 500, 501, etc.), the <code>:format</code> option to specify which format to use (json, xml, html, etc.).
