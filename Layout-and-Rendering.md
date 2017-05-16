@@ -5,3 +5,19 @@
 - You know that we are going to talk about the view in this post, but before we start, just to clarify one thing: what is the ultimate goal of the view componnet? _To give a response to the user's request_.
 
 ### Create an HTTP response
+- From the controller point of view, there are 3 ways to create an HTTP response: 1) call <code>render</code> to create a full response back to the browser; 2) call <code>redirect_to</code> to send an HTTP redirect status code; 3) call <code>head</code> to create a response consisting solely of HTTP headers.
+- Corresponding to each action in a certain controller, if rendering is not explicitly called, Rails will automatically look for <code>app/view/<model_name>/<action_name>.html.erb</code> and render it.
+- Notice that the extension name for all view templates are usually <code>.html.erb</code>, this calls the ActionView::TemplateHandlers class, and the standard extension is either .erb (HTML with Ruby embedded) and .builder (XML generator).
+- Use <code>ActionController::Base#render</code> method can render a lot of things, like text, JSON, XML, etc. You can specify the content type of the HTTP status code. You may want to use <code>render_to_string</code> to debug.
+1. To render an action view:
+```
+def update
+    @book = Book.find(params[:id])
+    if @book.update(book_update_params)
+        redirect_to @book
+    else
+        render 'edit'
+        # Or you can use => render :edit
+    end
+end
+```
