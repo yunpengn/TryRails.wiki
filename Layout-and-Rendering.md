@@ -181,4 +181,41 @@ which will generate the following HTML markup:
 You may already notice that the name option (symbols) for tags in Ruby will automatically become the id and name attribute of the HTML elements. You can use this to do CSS stuff.<br>
 A side note: Always use GET method for search form, as this allows the website user to bookmark their search result.
 - Multiply hashes with form helper: when you specify more than 2 hashes in the form_tag helper, it may confuse the Rails routing mechanism and result in a wrong action URL, so you may need to do the following:
-```form_tag({controller: "peopl", action: "search"}, method: "get", class: "simply-form")```
+```form_tag({controller: "peopl", action: "search"}, method: "get", class: "simply-form")```.
+- Helpers for form components: The value of these fields will be passed into the controller when the form is submitted and they are accessible via <code>params[:<field_name>]</code>. They include ```label_tag, text_field_tag, check_box_tag, radio_button_tag, text_area_tag, password_field_tag, hidden_field_tag, search_field, telephone_field, date_field, datetime_local_field, month_field, week_field, url_field, email_field, color_field, time_field, number_field, range_field```. Notice that you should always use one label along with one of the other input elements.<br>
+Below are examples for everyone of them:
+```
+<%= text_area_tag(:message, "Hi, nice site", size: "24x6") %>
+<%= password_field_tag(:password) %>
+<%= hidden_field_tag(:parent_id, "5") %>
+<%= search_field(:user, :name) %>
+<%= telephone_field(:user, :phone) %>
+<%= date_field(:user, :born_on) %>
+<%= datetime_local_field(:user, :graduation_day) %>
+<%= month_field(:user, :birthday_month) %>
+<%= week_field(:user, :birthday_week) %>
+<%= url_field(:user, :homepage) %>
+<%= email_field(:user, :address) %>
+<%= color_field(:user, :favorite_color) %>
+<%= time_field(:task, :started_at) %>
+<%= number_field(:product, :price, in: 1.0..20.0, step: 0.5) %>
+<%= range_field(:product, :discount, in: 1..100) %>
+```
+each of which will generate an HTML input element like:
+```
+<textarea id="message" name="message" cols="24" rows="6">Hi, nice site</textarea>
+<input id="password" name="password" type="password" />
+<input id="parent_id" name="parent_id" type="hidden" value="5" />
+<input id="user_name" name="user[name]" type="search" />
+<input id="user_phone" name="user[phone]" type="tel" />
+<input id="user_born_on" name="user[born_on]" type="date" />
+<input id="user_graduation_day" name="user[graduation_day]" type="datetime-local" />
+<input id="user_birthday_month" name="user[birthday_month]" type="month" />
+<input id="user_birthday_week" name="user[birthday_week]" type="week" />
+<input id="user_homepage" name="user[homepage]" type="url" />
+<input id="user_address" name="user[address]" type="email" />
+<input id="user_favorite_color" name="user[favorite_color]" type="color" value="#000000" />
+<input id="task_started_at" name="task[started_at]" type="time" />
+<input id="product_price" max="20.0" min="1.0" name="product[price]" step="0.5" type="number" />
+<input id="product_discount" max="100" min="1" name="product[discount]" type="range" />
+```
