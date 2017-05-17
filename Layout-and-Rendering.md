@@ -74,3 +74,6 @@ def show
     end
 ```
 Notice that since we are using <code>render</code>, the index method will not executed before we render the index.html.erb, so you need to call ```@books = Book.all``` before rendering the index layout.
+- Using <code>head</code> to build header-only HTTP request.
+
+### Build a structured-well layout
