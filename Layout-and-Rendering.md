@@ -163,5 +163,22 @@ will generate the following HTML markup:
 ```
 - Let's attempt to generate a simple GET search form first:
 ```
-
+<%= form_tag("search", method="GET") do %>
+    <%= label_tag(:q, "Search for") %>
+    <%= text_field_tag(:q) %>
+    <%= submit_tag("Search") %>
+<% end %>
 ```
+which will generate the following HTML markup:
+```
+<form accept-charset="UTF-8" action="/search" method="get">
+    <input name="utf8" type="hidden" value="&#x2713;" />
+    <label for="q">Search for:</label>
+    <input id="q" name="q" type="text" />
+    <input name="commit" type="submit" value="Search" />
+</form>
+```
+You may already notice that the name option (symbols) for tags in Ruby will automatically become the id and name attribute of the HTML elements. You can use this to do CSS stuff.<br>
+A side note: Always use GET method for search form, as this allows the website user to bookmark their search result.
+- Multiply hashes with form helper: when you specify more than 2 hashes in the form_tag helper, it may confuse the Rails routing mechanism and result in a wrong action URL, so you may need to do the following:
+```form_tag({controller: "peopl", action: "search"}, method: "get", class: "simply-form")```
