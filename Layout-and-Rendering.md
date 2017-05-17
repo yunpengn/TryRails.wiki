@@ -117,3 +117,23 @@ Notice that since we are using <code>render</code>, the index method will not ex
     <p><%= f.submit 'Search' %></p>
 <% end %>
 ```
+- You may want to pass in local variables only in special cases. See the example below:
+```
+<%= render partial: 'shared/search_bar', full:true %>
+
+<%= render partial: 'shared/search_bar' %>
+
+<% if local_assigns[:full] %>
+    <%= simple_format @body %>
+<% end %>
+```
+- Every partial has a default local varaible with the same name as the file name of the partial. You may want to pass in it with the <code>:object</code> option. For example, you can do ```<%= render 'cat', object: @this_animal %>```.
+- If you pass into a partial a collection of objects with the <code>:collection</code> option, (the singularized version of) each one of them will be rendered one by one.
+```
+<h1>Contacts</h1>
+<p><%= render [customer1, customer2, employer1] %></p>
+
+<p><%= customer.name %></p>
+
+<p><%= employer.name %></p>
+```
