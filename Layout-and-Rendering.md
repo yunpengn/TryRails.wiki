@@ -77,3 +77,8 @@ Notice that since we are using <code>render</code>, the index method will not ex
 - Using <code>head</code> to build header-only HTTP request.
 
 ### Build a structured-well layout
+- To form an overall response, you need to combine multiply parts of a layout, including but not limited to <code>asset tags</code>, <code>yield</code>, <code>content_for</code> and <code>partials</code>.
+- Asset tag helpers: ```auto_discovery_link_tag, javascript_include_tag, stylesheet_link_tag, image_tag, video_tag, audio_tag```. Notice that the first three are usually put in the head section.
+- <code>auto_discovery_link_tag</code>: builds HTML of RSS or Atom feeds, has options including ```:rel, :type, :title```.
+- <code>javascript_include_tag</code>: to link to a script file in one of the three, ```app/assets/javascripts/, lib/assets/javascripts, vendor/assets/javascripts```. You may include one or multiply scripts one time.
+- <code>stylesheet_link_tag</code>: to link to a stylesheet file in one of the three, ```app/assets/stylesheets/, lib/assets/stylesheets, vendor/assets/stylesheets```. You may include one or multiply scripts one time.
