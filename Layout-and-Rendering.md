@@ -144,4 +144,20 @@ If you want to change the local varaible name of the individual object in a coll
 
 
 ## Form helpers
-- Form is so important that they are almost the only effective way for user input in any web application.
+- Form is so important that they are almost the only effective way for user input in any web application. Therfore, we put it in a seperate section.
+
+### Start with generic forms
+- A simple form-tag helper can generate forms with character set verification and security token. See the example below:
+```
+<%= form_tag do %>
+    Form contents
+<% end %>
+```
+will generate the following HTML markup:
+```
+<form accept-charset="UTF-8" action="/" method="post">
+    <input name="utf8" type="hidden" value="&#x2713;" />
+    <input name="authenticity_token" type="hidden" value="J7CBxfHalt49OSHp27hblqK20c9PgwJ108nDHX/8Cts=" />
+    ... Form contents ...
+</form>
+```
