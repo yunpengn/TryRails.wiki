@@ -147,7 +147,7 @@ If you want to change the local varaible name of the individual object in a coll
 - Form is so important that they are almost the only effective way for user input in any web application. Therfore, we put it in a seperate section.
 
 ### Start with generic forms
-- A simple form-tag helper can generate forms with character set verification and security token. See the example below:
+- A simple form-tag helper can generate forms with character set verification and security token. Notice that the security token is generated for every non-GET form. See the example below:
 ```
 <%= form_tag do %>
     Form contents
@@ -160,4 +160,8 @@ will generate the following HTML markup:
     <input name="authenticity_token" type="hidden" value="J7CBxfHalt49OSHp27hblqK20c9PgwJ108nDHX/8Cts=" />
     ... Form contents ...
 </form>
+```
+- Let's attempt to generate a simple GET search form first:
+```
+
 ```
