@@ -6,6 +6,6 @@
 - [Active Record 2](https://github.com/Beckid/TryRails/wiki/Active-Record-2)
 
 ## View
-[Layout and Rendering](https://github.com/Beckid/TryRails/wiki/Layout-and-Rendering)
+- [Layout and Rendering](https://github.com/Beckid/TryRails/wiki/Layout-and-Rendering)
 
 ## Controller
