@@ -88,4 +88,32 @@ Notice that since we are using <code>render</code>, the index method will not ex
 - <code>audio_tag</code>: to link to a audio (with HTML5 support) which are loaded from ```public/audios```. All HTML5 video tag options are supported: ```autoplay, controls, autobuffer```.
 - Use yield and content_for: yield means the section where the view will be inserted into the layout. The main body of the view will always be inserted into a yield without name. You may want to use <code>:content_for</code> method to insert view into a named yield, which is very helpful when the desired page has distinct regions whose content should be within different files.
 - Meanwhile, you can use _partials_ to render part of your page. This is accorded with the DRY (Don't Repeat Yourself) rule of Ruby on Rails. Just as its name, partials are used to render part of a page (which may be common in many pages).
-- Notice that the name of a partial should start with an underscore, even though the leading underscore is ignored when you call them in the rendering statement of a view.
+- Notice that the name of a partial should start with an underscore, even though the leading underscore is ignored when you call them in the rendering statement of a view. See the following example for using partial to render a form:
+```
+<%= render 'shared/search_bar', search: @q do |f| %>
+    <p>Name contains: <%= f.text_field :name_contains %></p>
+<% end %>
+
+<%= render 'shared/search_bar', search: @q do |f| %>
+    <p>Age contains: <%= f.text_field :age_contains %></p>
+<% end %>
+
+<%= form_for(search) do |f| %>
+    <h1>Search Form</h1>
+    <fieldset><%= yield %></fieldset>
+    <p><%= f.submit 'Search' %></p>
+<% end %>
+```
+- Notice that a partial can have its own layout, like ```<%= render 'photo_area', layout: "guitar" %>```. Notice that the name of layouts for partials also begin with an udnerscore.
+- Notice that you can pass local variables into partials by using the ```:locals``` option. Maybe we can modify the above example a bit (without the use of form helper to pass local variables):
+```
+<%= render partial: 'shared/search_bar', locals: { search:@name } %>
+
+<%= render partial: 'shared/search_bar', locals: { search:@age } %>
+
+<%= form_for(search) do |f| %>
+    <h1>Search Form</h1>
+    <p>Contains: <%= f.text_field :contains %></p>
+    <p><%= f.submit 'Search' %></p>
+<% end %>
+```
