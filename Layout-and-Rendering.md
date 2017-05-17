@@ -32,3 +32,45 @@ end
 8. To render JavaScript: use the <code>:js</code> option, like ```render js: "alert('This is pop-up.');"```.
 
 - Options for rendering: the <code>:content_type</code> option to specfiy the rendering result type, the <code>:layout</code> option to specify which layout file to use, the <code>:location</code> option to specify the HTTP location header, the <code>:status</code> option to send the HTTP status code (404, 500, 501, etc.), the <code>:format</code> option to specify which format to use (json, xml, html, etc.).
+- To find the layout file: You may want to specify a layout for certain model in its controller or for the whole wensite in the application controller. See the following example:
+```
+class ProductsController < ApplicationController
+    layout "this_product", except: [:index, :show]
+end
+```
+- Avoid double rendering error: make sure you only can render or redirect_to once in each method. See the example:
+```
+def show
+    @book = Book.find(params[:id])
+    if @book.is_special?
+        render 'special_book'
+    end
+    render 'book'
+end
+```
+should be changed to
+```
+def show
+    @book = Book.find(params[:id])
+    if @book.is_special?
+        render 'special_book' and return
+    end
+    render 'book'
+end
+```
+- To use <code>redirect_to</code>: different from <code>render</code>, it tells the browser to send a new reuqest for a different URL. Certainly, you can also use <code>redirect_back</code> to return a page, like ```redirect_back(fallback: root_path)```. You can even use the <code>:status</code> option, like ```redirect_to photos_path, status: 301```.
+- Notice the difference between <code>render</code> and <code>redirect_to</code>:
+```
+def index
+    @books = Book.all
+end
+
+def show
+    @book = Book.find(params[:id])
+    if @book.nil?
+        @books = Book.all
+        flash.now[:alert] = "There is no such book"
+        render "index"
+    end
+```
+Notice that since we are using <code>render</code>, the index method will not executed before we render the index.html.erb, so you need to call ```@books = Book.all``` before rendering the index layout.
