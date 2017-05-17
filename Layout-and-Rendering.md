@@ -137,3 +137,11 @@ Notice that since we are using <code>render</code>, the index method will not ex
 
 <p><%= employer.name %></p>
 ```
+If you are afraid the collection of objects may be empty, you may do so
+```<%= render partial: 'form', collection: @products || 'There are no products ready for view.' %>```
+If you want to change the local varaible name of the individual object in a collection, you can
+```<%= render partial: 'form', collection: @products, as: :items %>```
+
+
+## Form helpers
+- Form is so important that they are almost the only effective way for user input in any web application.
