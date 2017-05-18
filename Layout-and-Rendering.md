@@ -225,3 +225,25 @@ each of which will generate an HTML input element like:
 - Actually, you may notice in the last section that some of the form element helpers do not have the "_tag suffix. Actually, they are just what we are going to talk about in this section. They are for model object forms: the first parameter is an instance of that model object, the second parameter is a method of that model object. For example, the text field ```<%= text_field(:person, :name) %>``` will generate the HTML markup like ```<input id="person_name" name="person[name]" type="text" value="" />```.<br>
 After submission of the form, the value entered by th user will be stored in <code>params[:person][:name]</code>. You may want to pass the hash <code>params[:person]</code> to <code>Person.new</code> or <code>@person</code>.<br>
 You should remember to do validation after submission of the form and display the errors on the page if an, as we have discussed in the Active Record post.
+- You may notice that since usually one form is for the same object, why do we need to repeat the instance name of that object for so many times (the first parameter for each field)? You are right. Rails provides <code>form_for</code> helper to bind a form to an object and all fields in that form will be about the attributes of this object. An example can be seen below:
+In the app/controller/article_controller.rb, we define the new method:
+```
+def new
+    @article = Article.new
+end
+``
+Then, in the corresponding app/view/article/new.html.erb, we render a form:
+```
+<%= form_for @article, url: { action: "new" }, html: { class: "small_form" } do |f| %>
+    <%= f.text_field :title %>
+    <%= f.submit %>
+<% end %>
+```
+And, the HTML markup will be created as:
+```
+<form accept-charset="UTF-8" action="/articles" method="post" class="nifty_form">
+  <input id="article_title" name="article[title]" type="text" />
+  <input name="commit" type="submit" value="Create" />
+</form>
+```
+Notice that <code>@article</code> is the actual variable that is being modified, and the <code>form_for</code> helper yields a form builder object, which is <code>f</code> in this case. Methods (the form element tags) are called on the form builder object.
