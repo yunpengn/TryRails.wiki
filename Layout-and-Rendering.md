@@ -219,3 +219,9 @@ each of which will generate an HTML input element like:
 <input id="product_price" max="20.0" min="1.0" name="product[price]" step="0.5" type="number" />
 <input id="product_discount" max="100" min="1" name="product[discount]" type="range" />
 ```
+
+### Forms for model objects
+- It is common that each form corresponds to one action of a model object in the web application. Therefore, Rails has specific helpers for forms that are tailor-made for model objects.
+- Actually, you may notice in the last section that some of the form element helpers do not have the "_tag suffix. Actually, they are just what we are going to talk about in this section. They are for model object forms: the first parameter is an instance of that model object, the second parameter is a method of that model object. For example, the text field ```<%= text_field(:person, :name) %>``` will generate the HTML markup like ```<input id="person_name" name="person[name]" type="text" value="" />```.<br>
+After submission of the form, the value entered by th user will be stored in <code>params[:person][:name]</code>. You may want to pass the hash <code>params[:person]</code> to <code>Person.new</code> or <code>@person</code>.<br>
+You should remember to do validation after submission of the form and display the errors on the page if an, as we have discussed in the Active Record post.
