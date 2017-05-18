@@ -234,7 +234,7 @@ end
 ``
 Then, in the corresponding app/view/article/new.html.erb, we render a form:
 ```
-<%= form_for @article, url: { action: "new" }, html: { class: "small_form" } do |f| %>
+<%= form_for @article, url: { action: "create" }, html: { class: "small_form" } do |f| %>
     <%= f.text_field :title %>
     <%= f.submit %>
 <% end %>
@@ -247,3 +247,16 @@ And, the HTML markup will be created as:
 </form>
 ```
 Notice that <code>@article</code> is the actual variable that is being modified, and the <code>form_for</code> helper yields a form builder object, which is <code>f</code> in this case. Methods (the form element tags) are called on the form builder object.
+- You may want to use <codefields_for</code> helper to edit additional model objects within the same form. For example, you may do so:
+```
+<%= form_for @person, url: { action:"create" }, html: { class:"another_form" } do |person_f| %>
+    <%= person_f.text_field :title %>
+    <%= fields_for @person.contact_details do |contact_f| %>
+        <%= contact_f.text_field :phone_number %>
+    <% end %>
+    <%= person_f.submit %>
+<% end %>
+```
+Notice that in fact, <codefields_for</code> helper creates a similar form_builder to the one created by <code>form_for</code> helper.
+- You may want to rely on record identification to simplify the use of <codeform_for</code> helper again. If you declare the article as a resource in the routes.rb, like ```resources :articles```. After that, you do not need the url option for <code>form_for</code> helper as Rails can automatically figure out its path. Notice that if you have created namespaced routes, you should use things like ```form[:admin, @article]``` instead.
+- Notice that for PATCH, PUT and DELETE methods, you need to identify them as the <code>:method</code> option in the <code>form_for</code> helper.
