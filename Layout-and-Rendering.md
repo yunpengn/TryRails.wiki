@@ -260,6 +260,21 @@ Notice that <code>@article</code> is the actual variable that is being modified,
 Notice that in fact, <codefields_for</code> helper creates a similar form_builder to the one created by <code>form_for</code> helper.
 - You may want to rely on record identification to simplify the use of <codeform_for</code> helper again. If you declare the article as a resource in the routes.rb, like ```resources :articles```. After that, you do not need the url option for <code>form_for</code> helper as Rails can automatically figure out its path. Notice that if you have created namespaced routes, you should use things like ```form[:admin, @article]``` instead.
 - Notice that for PATCH, PUT and DELETE methods, you need to identify them as the <code>:method</code> option in the <code>form_for</code> helper.
-- To generate the select menu element in a form, you may want to use things like
-```<%= select_tag(:city_id, options_for_select([['Beijing', 1], ['Singapore', 2], ...])) %>.<br>
-Notice that the content is in an array of many length-2 arrays (which is composed of the option text and option value). The option value will be submitted to the controller.
+- To generate the select menu element in a form, you may want to use things like ```<%= select_tag(:city_id, options_for_select([['Beijing', 1], ['Singapore', 2], ...])) %>.<br>
+Notice that the content is in an array of many length-2 arrays (which is composed of the option text and option value). The option value will be submitted to the controller. Also notice that if not explicitly specified, the <code>:include_blank</code> is forced to be true, <code>:multiply</code> is forced to be false, <code>:size</code> is 1.
+- If your select-box element is in a form associated with an active record object, you may want to do so:
+```
+# In the controller:
+@person = Person.new(city_id: 2)
+
+# In the view:
+<%= select(:person, :city_id, [['Singapore', 1], ['Bejing, 2'], ['Harbin', 3], ...]) %>
+```
+Notice that you may want to specify the city_id value in the controller so that you do not need to configure for the pre-selected option in the view.<br>
+If it is within a form builder object, it will look like this:
+```
+<%= form_for @person do |f| %>
+<% ... %>
+<%= f.select:city_id, [['Singapore', 1], ['Bejing, 2'], ['Harbin', 3], ...]) %>
+<% end %>
+```
