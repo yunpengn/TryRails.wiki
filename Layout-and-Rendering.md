@@ -231,7 +231,7 @@ In the app/controller/article_controller.rb, we define the new method:
 def new
     @article = Article.new
 end
-``
+```
 Then, in the corresponding app/view/article/new.html.erb, we render a form:
 ```
 <%= form_for @article, url: { action: "create" }, html: { class: "small_form" } do |f| %>
