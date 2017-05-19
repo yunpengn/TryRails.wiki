@@ -278,3 +278,13 @@ If it is within a form builder object, it will look like this:
 <%= f.select:city_id, [['Singapore', 1], ['Bejing, 2'], ['Harbin', 3], ...]) %>
 <% end %>
 ```
+Alternatively, you may even break the options helper into a block:
+```
+<%= f.select(:city_id) do %>
+    <% [['Singapore', 1], ['Bejing, 2'], ['Harbin', 3], ...].each do |pair| %>
+        <%= content_tag(:option, pair.first, value: pair.last) %>
+    <% end %>
+<% end %>
+```
+Notice that the name here is <code>:city_id</code> rather than <code>:city</code>.
+- If all your options data are stored in a collection of arbitary objects, you may want to use ```<%= options_from_collection_for_select(City.all, :id, :name) %>```. When this is within a form associated with an active record object, you can use <%= f.collection_select(:city_id, City.all, :id, :name) %>```.
