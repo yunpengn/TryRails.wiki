@@ -287,4 +287,7 @@ Alternatively, you may even break the options helper into a block:
 <% end %>
 ```
 Notice that the name here is <code>:city_id</code> rather than <code>:city</code>.
-- If all your options data are stored in a collection of arbitary objects, you may want to use ```<%= options_from_collection_for_select(City.all, :id, :name) %>```. When this is within a form associated with an active record object, you can use <%= f.collection_select(:city_id, City.all, :id, :name) %>```.
+- If all your options data are stored in a collection of arbitary objects, you may want to use ```<%= options_from_collection_for_select(City.all, :id, :name) %>```. When this is within a form associated with an active record object, you can use ```<%= f.collection_select(:city_id, City.all, :id, :name) %>```.
+- To select timezone, you can use ```<% time_zone_select(:person, :time_zone) %>```.
+- To select contries, you need the country_select plugin.
+- Date and time form helper:
