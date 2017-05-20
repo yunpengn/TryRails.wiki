@@ -366,7 +366,7 @@ which will yield the following HTML markup:
 ```
 class Person < ApplicationRecord
     has_many :addressed
-    accepts_nested_attributes_for :addressed, allow_destroy: true
+    accepts_nested_attributes_for :addressed, allow_destroy: true, reject_if: lambda { |attr| attr['kind'].blank? }
 end
 
 def create
