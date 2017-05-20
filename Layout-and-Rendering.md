@@ -356,3 +356,31 @@ which will yield the following HTML markup:
     <input id="person_address_45_city" name="person[address][45][city]" type="text" />
 </form>
 ```
+- If your form needs to be submitted to an external source, you may want to do so:
+```
+<%= form_for @invoice, url: 'https://www.paygate.com/', authenticity_token: '12312ckjfaklvjavaasklfjklvnalk' do |f| %>
+    ... <Form Content> ...
+<% end %>
+```
+- You can also allow nested attributes. For example, if you think one person can have multiply addresses, you may want to do so:
+```
+class Person < ApplicationRecord
+    has_many :addressed
+    accepts_nested_attributes_for :addressed, allow_destroy: true
+end
+
+# To let the user add addresses
+<%= form_for @person do |f| %>
+    Addresses:
+    <ul>
+        <%= f.fields_for :addresses do |fm| %>
+            <li>
+                <%= fm.label :kind %>
+                <%= fm.text_field :kind %>
+                <%= fm.label :street %>
+                <%= fm.text_field :street %>
+            </li>
+        <% end %>
+    </ul>
+<% end %>
+```
