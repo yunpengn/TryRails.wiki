@@ -1,2 +1,3 @@
 - Controller is the middleman between view and model, which processes the user's request and gives response. They are usually Ruby classes inheritted from ApplicationController. Notice that to create a RESTful application, your action (method) in the controller should be the same name as the name of layouts.
-- Rails does not differentiate between GET and POST parameters, both of which can be retrieved from the params hash.
+- Rails does not differentiate between GET and POST parameters, both of which can be retrieved from the params hash. They may be passed by array or JSON. If it is XML, you need actionpack-xml-parser gem.
+- Rails does not allow mass assignment without filtering due to security reasons. If required parameters are not provided, it will return a 400 Bad Request error.
