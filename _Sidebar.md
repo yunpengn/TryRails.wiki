@@ -9,3 +9,4 @@
 - [Layout and Rendering](https://github.com/Beckid/TryRails/wiki/Layout-and-Rendering)
 
 ## Controller
+- [Action Controller](https://github.com/Beckid/TryRails/wiki/Action-Controller)
