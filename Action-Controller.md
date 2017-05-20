@@ -23,4 +23,23 @@ end
 ```
 
 ### Session & Cookie
-- Session enables you to store a small amount of data for each user temporarily. You may want to store them in 3 different ways: 1) stores everything on the client side by <code>ActionDispatch::Session::CookieStore</code>; 2) stores the data in the Rails cache by <code>ActionDispatch::Session::CacheStore</code>; 3) stores the data in the database by <code>ActionDispatch::Session::ActiveRecordStore</code> with the use of activerecord-session_store gem.
+- Session enables you to store a small amount of data for each user temporarily. You may want to store them in 3 different ways: 1) stores everything on the client side by <code>ActionDispatch::Session::CookieStore</code>; 2) stores the data in the Rails cache by <code>ActionDispatch::Session::CacheStore</code>; 3) stores the data in the database by <code>ActionDispatch::Session::ActiveRecordStore</code> with the use of activerecord-session_store gem.<br>
+No matter where the data is stored, session uses a session_id cookie to differentiate different users. For instance, user_id is often stored in the session so as to handle login/logout. You may want to do so:
+```
+def login
+    if user = User.authenticate(params[:username], params[:password])
+        session[:user_id] = user.id
+        redirect_to root_url
+    end
+end
+
+def logout
+    @current_user = session[:user_id] = nil
+    redirect_to root_url
+end
+
+private
+def current_user
+    @_current_user ||= session[:user_id] && User.find(session[:user_id])
+end
+```
