@@ -337,3 +337,22 @@ end
     <%= f.text_field :name %>
 <% end %>
 ```
+- Rails can handle the HTML plain POST data into meaingful hash structured data because of following naming conventions. For example, you can write the form like this:
+```
+<%= form_for @person do |person_form| %>
+    <%= person_form.text_field :name %>
+    <% @person.addresses.each do |address| %>
+        <%= person_form.fields_for address, index: address.id do |address_form|%>
+            <%= address_form.text_field :city %>
+        <% end %>
+    <% end %>
+<% end %>
+```
+which will yield the following HTML markup:
+```
+<form accept-charset="UTF-8" action="/people/1" class="edit_person" id="edit_person_1" method="post">
+    <input id="person_name" name="person[name]" type="text" />
+    <input id="person_address_23_city" name="person[address][23][city]" type="text" />
+    <input id="person_address_45_city" name="person[address][45][city]" type="text" />
+</form>
+```
