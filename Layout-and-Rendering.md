@@ -369,6 +369,14 @@ class Person < ApplicationRecord
     accepts_nested_attributes_for :addressed, allow_destroy: true
 end
 
+def create
+    @person = Person.new(person_params)
+end
+
+def person_params
+    params.require(:person).permit(:name, addresses_attributes: [:id, :kind, :street, :_destroy])
+end
+
 # To let the user add addresses
 <%= form_for @person do |f| %>
     Addresses:
@@ -379,6 +387,20 @@ end
                 <%= fm.text_field :kind %>
                 <%= fm.label :street %>
                 <%= fm.text_field :street %>
+            </li>
+        <% end %>
+    </ul>
+<% end %>
+
+# To let the user delete addresses
+<%= form_for @person do |f| %>
+    Addresses:
+    <ul>
+        <%= f.fields_for :addresses do |fm| %>
+            <li>
+                <%= fm.check_box :_destroy %>
+                <%= fm.label :kind %>
+                <%= fm.text_field :kind %>
             </li>
         <% end %>
     </ul>
