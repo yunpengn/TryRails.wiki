@@ -290,4 +290,14 @@ Notice that the name here is <code>:city_id</code> rather than <code>:city</code
 - If all your options data are stored in a collection of arbitary objects, you may want to use ```<%= options_from_collection_for_select(City.all, :id, :name) %>```. When this is within a form associated with an active record object, you can use ```<%= f.collection_select(:city_id, City.all, :id, :name) %>```.
 - To select timezone, you can use ```<% time_zone_select(:person, :time_zone) %>```.
 - To select contries, you need the country_select plugin.
-- Date and time form helper:
+- Date and time form helper: If you do not want to use HTML5 date time input field, you may want to use traditional date time selecter. Notice that they are composed of several seperate elements, and the naming convention is also different: ```select_date, select_time, select_datetime``` is for non-object-related, ```date_select, time_select, datetime_select``` is for forms associated with model objects.<br>
+For instance, you may want to use:
+```<%= select_date Date.Today, prefix: :start_date %>```
+which will yield the following HTML markup:
+```
+<select id="start_date_year" name="start_date[year]"> ... </select>
+<select id="start_date_month" name="start_date[month]"> ... </select>
+<select id="start_date_day" name="start_date[day]"> ... </select>
+```
+To get the actual date, you need to retrieve the input and build ```Date.civil(params[:start_date][:year].to_i, params[:start_date][:month].to_i, params[:start_date][:day].to_i)```.
+- In order to upload files via a form, 
