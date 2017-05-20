@@ -300,4 +300,40 @@ which will yield the following HTML markup:
 <select id="start_date_day" name="start_date[day]"> ... </select>
 ```
 To get the actual date, you need to retrieve the input and build ```Date.civil(params[:start_date][:year].to_i, params[:start_date][:month].to_i, params[:start_date][:day].to_i)```.
-- In order to upload files via a form, 
+- In order to upload files via a form, you need to set the form encoding to be <code>multipart/form-data</code>, which will be set automatically if you use form_for helper. However, you need to set it manually if you use for_tag helper. You may want to see the following example:
+```
+<%= form_tag({ action: :upload }, multipart: true) do %>
+    <%= file_field_tag 'photo' %>
+<% end %>
+
+<%= form_for @person do |f| %>
+    <%= f.file_upload :photo %>
+<% end %>
+```
+Then, you can retrieve the file from either ```params[:photo]``` in the 1st case, and ```params[:person][:photo]``` in the 2nd case.<br>
+Notice that the file needs to be saved after they are uploaded, the following controller code may be helpful:
+```
+def upload
+    uploaded_io = params[:person][:photo]
+    File.open(Rails.root.join('public', 'uploads', uploaded_io.original_filename), 'wb') do |fl|
+        fl.write(uploaded_io.read)
+    end
+end
+```
+- You may even customize the form helper by extending the form builder object:
+```
+class LabellingFormBuilder < ActionView::Helpers::FormBuilder
+    def text_field(attr, options={})
+        label(attr) + super
+    end
+end
+
+def labe;led_form_for(record, options={}, &block)
+    options.merge! builder::LabellingFormBuilder
+    form_for record, options, &block
+end
+
+<%= labelled_form_for @person do |f| %>
+    <%= f.text_field :name %>
+<% end %>
+```
