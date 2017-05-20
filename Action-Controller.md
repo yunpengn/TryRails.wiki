@@ -23,3 +23,4 @@ end
 ```
 
 ### Session & Cookie
+- Session enables you to store a small amount of data for each user temporarily. You may want to store them in 3 different ways: 1) stores everything on the client side by <code>ActionDispatch::Session::CookieStore</code>; 2) stores the data in the Rails cache by <code>ActionDispatch::Session::CacheStore</code>; 3) stores the data in the database by <code>ActionDispatch::Session::ActiveRecordStore</code> with the use of activerecord-session_store gem.
