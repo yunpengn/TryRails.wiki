@@ -36,5 +36,33 @@ Person.where("(name LIKE ? AND salary < ?) OR (name LIKE ? AND salary < ?)",
 ```
 However, with Squeel DSL, you can do this simply:
 ```
-Person.where{(name =~ 'Ernie%' & salary < 5000) | (name =~ 'Jim%' & salary < 10000)}
+Person.where{((name =~ 'Ernie%') & (salary < 5000)) | ((name =~ 'Jim%') & (salary < 10000))}
+```
+- In squeel, you are allowed to create custom alias, like this:
+```
+Squeel.configure do |cfg|
+    cfg.alias_predicate :is_less_than, :lt
+end
+```
+After doing this configuration, instead of doing
+```
+Person.where{salary.lt 5000}
+```
+you may also be able to write
+```
+Person.where{salary.is_less_than 5000}
+```
+- Compound conditions in Squeel:<br>
+Maybe, one day you need to do so
+```
+names = ['Joe%', 'Zhe%', 'Li%']
+Person.where('name LIKE ? OR name LIKE ? or name LIKE ?', *names)
+```
+However, what if you do not know the size of the array at first? A quick fix is like this:
+```
+Person.where((['name LIKE ?'] * names.size).joins(' OR '), *names)
+```
+With Squeel DSL, you can do this much simpler:
+```
+Person.where(name.like_any names)
 ```
