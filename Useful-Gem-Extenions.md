@@ -95,3 +95,8 @@ def self.title_or_body_contains(str)
     squeel{title.matches("%#{str}%") | body.matches("%#{str}%")}
 end
 ```
+- Subqueries: an ActiveRecord::Relation value can be used as the input for a predicate so as to create nested queries. For example:
+```
+awesome_people = Person.where{awesome = true}
+Article.where{author_id.in(aweesome_people.select{id})}
+```
