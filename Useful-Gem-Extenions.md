@@ -11,4 +11,30 @@ Person.where{{name => 'Andle'}}
 ```
 Notice there are double curly braces, the first of which starts the blocks, the second of which starts the hash.
 - Keypaths are usually used to solve the problem with deeply nested hash. For example, in normal Active Record, you may want to write ```Person.joins(:articles, {:comments => :person})```. With keypaths, you can write in the following way: ```Person.joins{articles.comments.person}```.
-- All of the Arel predicates can be used within a Squeel DSL block. That's the reason why Arel is called a framework framework.
+- All of the Arel predicates can be used within a Squeel DSL block. That's the reason why Arel is called a framework framework. For example, we want to generate this query:
+```
+SELECT "people".* FROM "people" WHERE "people"."name" = "Joe"
+```
+which can be done in each of the following forms:
+```
+Person.where(:name => "Joe")
+Person.where{{name => "Joe"}}
+Person.where{{name.eq => "Joe"}}
+Person.where{name.eq "Joe"}
+Person.where{name == "Joe"}
+```
+Let's see another more complicated example,
+```
+SELECT "people".* FROM "people"
+WHERE ("people"."name" LIKE 'Ernie%' AND "people"."salary" < 5000) OR
+       "people"."name" LIKE 'Jim%' AND "people"."salary" < 10000)
+```
+which can be done in standard Active Record like this:
+```
+Person.where("(name LIKE ? AND salary < ?) OR (name LIKE ? AND salary < ?)",
+             'Ernie%', 5000, 'Jim%', 10000)
+```
+However, with Squeel DSL, you can do this simply:
+```
+Person.where{(name =~ 'Ernie%' & salary < 5000) | (name =~ 'Jim%' & salary < 10000)}
+```
