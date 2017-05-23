@@ -66,3 +66,32 @@ With Squeel DSL, you can do this much simpler:
 ```
 Person.where(name.like_any names)
 ```
+- Sifter: used to make generic scopes (to make your life happier).<br>
+For example, you may want to create the following scope (or method, anyway they are equivalent):
+```
+def self.title_or_body_contains(str)
+    where{title.matches("%#{str}%") | body.matches("%#{str}%")}
+end
+```
+Notice that the power of Squeel DSL has been applied here. But we can do one step further:
+```
+class Article < ActiveRecord::Base
+    sifter: title_or_body_contains |str|
+        title.matches("%#{str}%") | body.matches("%#{str}%")
+    end
+end
+```
+Then, you can write alternatively that:
+```
+Article.where{sift :title_or_body_contains, 'awesome'}
+```
+Or, it can be more complicated like:
+```
+Person.joins(:article).where{ {article => sift(:title_or_body_contains, 'awesome')} 
+```
+Notice that, you can also modify the scope before like this:
+```
+def self.title_or_body_contains(str)
+    squeel{title.matches("%#{str}%") | body.matches("%#{str}%")}
+end
+```
