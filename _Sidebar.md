@@ -10,3 +10,6 @@
 
 ## Controller
 - [Action Controller](https://github.com/Beckid/TryRails/wiki/Action-Controller)
+
+## Miscellaneous
+- [Useful Gem Extensions](https://github.com/Beckid/TryRails/wiki/Useful-Gem-Extenions)
