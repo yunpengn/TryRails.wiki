@@ -1,3 +1,14 @@
 ## Squeel
-GitHub Repository: Click [here](https://github.com/activerecord-hackery/squeel)
-Documentation: Click [here](http://www.rubydoc.info/gems/squeel/1.2.3)
+- GitHub Repository: Click [here](https://github.com/activerecord-hackery/squeel)
+- Documentation: Click [here](http://www.rubydoc.info/gems/squeel/1.2.3)
+
+### Squeel Query DSL
+- DSL stands for Domain-Specific Language. Squeel uses it to let Activerecord receive blocks. Therefore, this means the magic of Squeel is inside the curly braces {}. Stubs and keypaths are two kinds of Squeel blocks. In fact, Squeel works because of using Ruby's <code>instance_eval</code>.
+- Notice that instance methods or variables inside the block will not refer to those of the outer object. If you really need them, assign them locally before the block. Alternatively, you can use my{<name>} to call them.
+- Stubs are similar to the normal :where condition, for example:
+```
+Person.where{{name => 'Andle'}}
+```
+Notice there are double curly braces, the first of which starts the blocks, the second of which starts the hash.
+- Keypaths are usually used to solve the problem with deeply nested hash. For example, in normal Active Record, you may want to write ```Person.joins(:articles, {:comments => :person})```. With keypaths, you can write in the following way: ```Person.joins{articles.comments.person}```.
+- All of the Arel predicates can be used within a Squeel DSL block. That's the reason why Arel is called a framework framework.
