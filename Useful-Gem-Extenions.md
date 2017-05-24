@@ -100,3 +100,36 @@ end
 awesome_people = Person.where{awesome = true}
 Article.where{author_id.in(aweesome_people.select{id})}
 ```
+- <code>joins</code>: Squeel DSL has added a few enhancements for <code>joins</code>. Keypaths can be used within <code>joins</code> clause, and inner/outer <code>joins</code> can be specified.
+```
+Person.joins{articles.outer}
+Note.joins{notable(Person).inner}
+Comment.joins{notable(Person).articles}
+```
+More usefully, you can refer to these names (especially when you try to make self-joins associations):
+```
+Person.joins{children.parent.children}.
+       where{(children.name.like 'Erbie%') |
+             (children.parent.name.like 'Ernie%') |
+             (children.parent.children.name.like 'Ercie%')}
+```
+- <code>includes</code>: use outer joins defaultly, and be used be with references
+```
+# Without Squeel DSL
+Person.includes(:articles => {:comments => :person}).references(:all)
+# With Squeel DSL
+Person.includes{articles.comments.person}.reference(:all)
+```
+Notice it may be a bit different if you are using versions older than Rails 4.x
+- You can also insert SQL functions easily:
+```
+person = Person.select{
+    coalesce(name, '<no name given>').ass(name_with_default)
+}.first
+person.name_with_default
+```
+When you use stub, symbol inside, notice the scope will be relative unless ~ is used.
+```
+Person.joins{articles}.group{articles.title}.having{{articles => {max(id) => id}}}
+Person.joins{articles}.group{articles.title}.having{{articles => {max(~id) => id}}}
+```
