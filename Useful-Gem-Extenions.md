@@ -137,3 +137,15 @@ Person.joins{articles}.group{articles.title}.having{{articles => {max(~id) => id
 ## Simple Form
 - GitHub Repository: Click [here](https://github.com/plataformatec/simple_form)
 - Documentation: Click [here](http://www.rubydoc.info/github/plataformatec/simple_form/master/frames)
+
+### Basic usage
+- Simple form does not intend to change the way of Rails official form helper. It just uses DSL to enhance the formatting and reduce repeated work.
+- To start with, create a simple form using <code>simple_form_for</code>:
+```
+<%= simple_form_for @user do |f| %>
+    <%= f.input :username %>
+    <%= f.input :password %>
+    <%= f.button :submit %>
+<% end %>
+```
+Notice that, by default, you just need the column name in the database table, then simple form will create the label, hint, error message and placeholder for you.
