@@ -189,3 +189,5 @@ In case that you want to overwrite the default HTML attributes for all fields in
     <%= f.input :accepts, as: :radio_buttons %>
     <%= f.button :submit %>
 <% end %>
+- simple form accepts all options in the Rails official form helper.
+- If you use input_field rather than input, then the field will not be wrapped around with a div.
