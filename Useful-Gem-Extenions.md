@@ -173,4 +173,19 @@ In case that you want to overwrite the default HTML attributes for all fields in
     <%= f.button :submit %>
 <% end %>
 ```
-- Notice that, all fields are required in simple form. However, if presence is specified in the model, simple form will differentiate required and optional fields. Required fields have a label prefixed with an asterisk *.
+- Notice that, all fields are required in simple form. However, if presence is specified in the model, simple form will differentiate required and optional fields. Required fields have a label prefixed with an asterisk *. You may overwrite the required behaviour in the layout as well:
+```
+<%= simple_form_for @user do |f| %>
+    <%= f.input :username, required: false %>
+    <%= f.input :password %>
+    <%= f.button :submit %>
+<% end %>
+```
+- By default, simple form uses the data type in the database table to determine the input field type. For example, both text and string columns have a text input field. A boolean column has a dropdown menu. However, you may change this:
+<%= simple_form_for @user do |f| %>
+    <%= f.input :username %>
+    <%= f.input :password %>
+    <%= f.input :description, as: :text_area %>
+    <%= f.input :accepts, as: :radio_buttons %>
+    <%= f.button :submit %>
+<% end %>
