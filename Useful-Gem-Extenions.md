@@ -231,4 +231,66 @@ Then, we can create a form easily:
     <%= f.association :roles %>
 <% end %>
 ```
-Easily, you create a select field for company, and a select field with :multiple option to select roles.
+Easily, you create a select field for company, and a select field with :multiple option to select roles. If you want to use radio-buttons and check-boxes instead, you can choose the one below:
+```
+<%= simple_form_for @user do |f| %>
+    <%= f.input :name %>
+    <%= f.association :company, as: :radio_buttons %>
+    <%= f.association :roles, as: :check_boxes %>
+<% end %>
+```
+Notice that we already have fields for associated objects, why don't we just take one step further and maybe let us use Squeel DSL here.
+```
+<%= simple_form_for @user do |f| %>
+    <%= f.input :name %>
+    <%= f.association :company, collection: Company.active.order(:name), prompt: 'Choose a company' %>
+    <%= f.association :roles, label_method: :role_name, value_method: :role_id, include_blank: false %>
+<% end %>
+```
+Although we can do a lot of things with association helper, please be caution that it has only been tested with standard Rails Active Record. Therefore, try not to use other DSL enhancements with it.
+- Buttons: we have used the button helper to create the submit button in our first example. However, more options are available.
+```
+<%= f.button :submit, 'Button Text Put Here', class: 'my-button' %>
+```
+It can also accept a block, so you can also do so:
+```
+<%= f.button :submit do %>
+    Custom Text Appearing on the Button
+<% end %>
+```
+- You can use simple form in another way: still adapt Rails default form helper, and then wrap simple form in a block following it.
+```
+<%= f.input :name do %>
+    <%= f.select :name, Name.all.map { |r| [r.name, r.id, {class: r.company.id}] }, include_blank: true %>
+<% end %>
+```
+
+### Extra helper for Rails form_for
+- As long as you use this simple form gem in the Rails app, it will add a few methods to your default Rails form_for helper as well. That means, you can still enjoy the benefits of simple form even without building the whole form with it.
+- simple_field_for: use simple form gem for one single field rather than the whole form.
+```
+<%= form_for @users do |f| %>
+    <%= f.simple_fields_for :posts do |fm| %>
+        fm.input :title
+        fm.input :body, as: :text_area
+    <% end %> 
+<% end %>
+```
+- collection_radio_butto: the same API as collection_select
+```
+<%= form_for @user do |f| %>
+    <%= f.collection_radio_buttons :options, [[true, 'Yes'], [false, 'No']], :first, :last %>
+<% end %>
+```
+Similarly, you can also do collection_checkbox:
+```
+<%= form_for @user do |f| %>
+    <%= f.collection_check_boxes :options, [[true, 'Yes'], [false, 'No']], :first, :last %>
+<% end %>
+```
+You can even use it with association helper:
+```
+<%= form_for @user do |f| %>
+    <%= f.collection_check_boxes :role_ids, Role.all, :id, :name %>
+<% end %>
+```
