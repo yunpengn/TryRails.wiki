@@ -133,3 +133,7 @@ When you use stub, symbol inside, notice the scope will be relative unless ~ is 
 Person.joins{articles}.group{articles.title}.having{{articles => {max(id) => id}}}
 Person.joins{articles}.group{articles.title}.having{{articles => {max(~id) => id}}}
 ```
+
+## Simple Form
+- GitHub Repository: Click [here](https://github.com/plataformatec/simple_form)
+- Documentation: Click [here](http://www.rubydoc.info/github/plataformatec/simple_form/master/frames)
