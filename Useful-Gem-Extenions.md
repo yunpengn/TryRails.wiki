@@ -165,3 +165,12 @@ Notice that, by default, you just need the column name in the database table, th
     <%= f.button :submit, input_html: { class: 'special' } %>
 <% end %>
 ```
+In case that you want to overwrite the default HTML attributes for all fields in one form:
+```
+<%= simple_form_for @user, defaults: { input_html: { class: 'my_class' }} do |f| %>
+    <%= f.input :username %>
+    <%= f.input :password %>
+    <%= f.button :submit %>
+<% end %>
+```
+- Notice that, all fields are required in simple form. However, if presence is specified in the model, simple form will differentiate required and optional fields. Required fields have a label prefixed with an asterisk *.
