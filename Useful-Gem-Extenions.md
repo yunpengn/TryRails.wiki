@@ -149,3 +149,15 @@ Person.joins{articles}.group{articles.title}.having{{articles => {max(~id) => id
 <% end %>
 ```
 Notice that, by default, you just need the column name in the database table, then simple form will create the label, hint, error message and placeholder for you.
+- Certainly, you are allowed to customize the behaviours:
+```
+<%= simple_form_for @user do |f| %>
+    <%= f.input :username, label: 'Your name please', error: 'Name is mandatory field' %>
+    <%= f.input :password, placeholder: 'type your password', hint: 'no special character', label: false %>
+    <%= f.button :submit %>
+<% end %>
+```
+- You can easily change the value of any HTML attribute:
+```
+
+```
