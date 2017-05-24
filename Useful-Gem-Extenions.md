@@ -191,3 +191,20 @@ In case that you want to overwrite the default HTML attributes for all fields in
 <% end %>
 - simple form accepts all options in the Rails official form helper.
 - If you use input_field rather than input, then the field will not be wrapped around with a div.
+- The :collection option may be used to create a select field, see the example below:
+```
+<%= simple_form_for @user do |f| %>
+    <%= f.input :user %>
+    <%= f.input :age, collection: 18..60, selected: 21 %>
+    <%= f.button :submit %>
+<% end %>
+```
+- For timezone and country select, you can use the :priority option:
+```
+f.input :resident_country, priority: ['Brazil']
+f.input :time_zone, priority: /US/
+```
+When using country_select, you can restrict to a few countries by the :collection option
+```
+f.input :target_country, priority: ['Singapore'], collection: ['Singapore', 'US', 'China', 'Russia']
+```
