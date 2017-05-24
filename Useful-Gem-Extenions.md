@@ -159,5 +159,9 @@ Notice that, by default, you just need the column name in the database table, th
 ```
 - You can easily change the value of any HTML attribute:
 ```
-
+<%= simple_form_for @user do |f| %>
+    <%= f.input :username, label_html: { value: '1' } %>
+    <%= f.input :password, hint_html: { id: 'my_id' } %>
+    <%= f.button :submit, input_html: { class: 'special' } %>
+<% end %>
 ```
