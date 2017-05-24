@@ -208,3 +208,27 @@ When using country_select, you can restrict to a few countries by the :collectio
 ```
 f.input :target_country, priority: ['Singapore'], collection: ['Singapore', 'US', 'China', 'Russia']
 ```
+- Simple form has enhanced enough so that it is easy for making forms for associated objects. If we have the following relations:
+```
+class User < ApplicationRecord
+    belongs_to :company
+    has_and_belongs_to_many :roles
+end
+
+class Company < ApplicationRecord
+    has_many :users
+end
+
+class Role < ApplicationRecord
+    has_and_belongs_to_many :users
+end
+```
+Then, we can create a form easily:
+```
+<%= simple_form_for @user do |f| %>
+    <%= f.input :name %>
+    <%= f.association :company %>
+    <%= f.association :roles %>
+<% end %>
+```
+Easily, you create a select field for company, and a select field with :multiple option to select roles.
