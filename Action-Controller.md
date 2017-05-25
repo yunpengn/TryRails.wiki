@@ -43,3 +43,28 @@ def current_user
     @_current_user ||= session[:user_id] && User.find(session[:user_id])
 end
 ```
+- Cookies work like sessions - to store small amounts of data, however on the client side. Notice that to delete a cookie, use cookies.delete(:key).
+```
+class CommentsController < ApplicationController
+    def new
+        @comment = Comment.new(author: cookie[:commenter_name])
+    end
+
+    def create
+        @comment = Comment.new(params[:comment])
+
+        if @comment.save
+            flash[:notice] = 'Thanks for your comment'
+            if params[:remember_name]
+                cookie[:commenter_name] = @comment.author
+            else
+                cookies.delete(:commenter_name)
+            end
+
+            redirect_to @comment.article
+        else
+            render new
+        end
+    end
+end
+```
