@@ -68,3 +68,30 @@ class CommentsController < ApplicationController
     end
 end
 ```
+- To render XML and JSON data, you just need the respond to format method:
+```
+def index
+    @users = User.all
+    
+    respond_to |format|
+        format.html
+        format.xml { render xml: @users }
+        format.json { render json: @users }
+    end
+end
+```
+Notice that there is no need to call <code>to_xml</code> or <code>to_json</code> as this is done implicitly.
+- Filters are callback methods that runs before, around, after some controller options. Notice that filters can be inherited. A common "before" filter is login:
+```
+class ApplicationController < ActionController::Base
+    before_action :require_login
+
+    private
+    def require_login
+        unless logged_in?
+            flash[:error] = "You must be logged in to access this page"
+            redirect_to new_login_url
+        end
+    end
+end
+```
