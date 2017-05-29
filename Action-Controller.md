@@ -113,4 +113,4 @@ response.heads["Content-type"]="application/pdf"
 - HTTP authentication: Basic Authentication, digest Authentication
 - Streaming and file download: use send_data and send_file methods. Streaming is also useful when used with action cable which basically implements what WebSocket does (because a resistant connection is established).
 - Rescue: 1) Use 404 or 500 error static HTML page; 2) use rescue_from in the controller.
-- If you want a specific controller to be only visited via HTTPS protocol, you can use the :force_ssl method.
+- If you want a specific controller to be only visited via HTTPS protocol, you can use the :force_ssl method. Alternatively, you can set config.force_ssl in the environment file.
