@@ -95,3 +95,11 @@ class ApplicationController < ActionController::Base
     end
 end
 ```
+If you want to set customized config for some certain controller, use skip_before_action like this one:
+```
+class UserController < ApplicationController
+    skip_before_action :require_login, only: [:new, :create]
+end
+```
+This is reasonable because the user certainly should not be asked to log in when they try to sign up for a new account.<br>
+Notice that filters can also be defined using a block or a class.
