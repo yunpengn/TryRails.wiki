@@ -110,3 +110,4 @@ For the response object, a useful thing is to set custom HTTP headers:
 ```
 response.heads["Content-type"]="application/pdf"
 ```
+- HTTP authentication:
