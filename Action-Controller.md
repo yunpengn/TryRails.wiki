@@ -103,3 +103,10 @@ end
 ```
 This is reasonable because the user certainly should not be asked to log in when they try to sign up for a new account.<br>
 Notice that filters can also be defined using a block or a class.
+- Request forgery protection:to avoid cross-site request forgery attack, you should first make sure all actions like create, edit or destroy are achieved by non-GET request, which is within RESTful conventions already.  The second step is to add a security token for every form, which is also done automatically if you use Rails form helper.
+- In every controller, for every action, we have said that it is simply a request from the client to the server + a response from the server to the client. Therefore, we get methods for us to know information about these two components.<br>
+You have known that the <code>params</code> will help you get both GET and POST parameters. In fact, there are 3 additional hashes. <code>query_parameters</code> helps you get only GET parameters, while <code>request_parameters</code> helps you get only POST parameters. At last, <code>path_parameters</code> helps you get information about the url leads to that action in that controller.<br>
+For the response object, a useful thing is to set custom HTTP headers:
+```
+response.heads["Content-type"]="application/pdf"
+```
