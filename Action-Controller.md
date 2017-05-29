@@ -110,4 +110,6 @@ For the response object, a useful thing is to set custom HTTP headers:
 ```
 response.heads["Content-type"]="application/pdf"
 ```
-- HTTP authentication:
+- HTTP authentication: Basic Authentication, digest Authentication
+- Streaming and file download: use send_data and send_file methods. Streaming is also useful when used with action cable which basically implements what WebSocket does (because a resistant connection is established).
+- Rescue: 1) Use 404 or 500 error static HTML page; 2) use rescue_from in the controller.
